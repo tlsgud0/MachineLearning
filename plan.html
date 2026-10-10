@@ -36,10 +36,12 @@
   h1 { font-size:clamp(26px,5vw,36px); font-weight:700; letter-spacing:-.01em; }
   .oneline { background:var(--accent-bg); border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin-top:18px; }
   .oneline b.l { font-size:12px; letter-spacing:.04em; color:var(--accent); display:block; }
-  nav.toc { position:sticky; top:0; z-index:5; display:flex; flex-wrap:nowrap; overflow-x:auto; gap:6px; margin:16px -16px 0; padding:10px 16px; background:var(--bg); border-bottom:1px solid var(--line); }
-  nav.toc a.back { color:var(--bg); background:var(--ink); border-color:var(--ink); font-weight:500; }
+  nav.toc { position:sticky; top:0; z-index:5; display:flex; flex-wrap:nowrap; overflow-x:auto; gap:6px; margin:16px -16px 0; padding:16px 16px 16px 240px; background:var(--bg); border-bottom:1px solid var(--line); }
   nav.toc a { white-space:nowrap; }
   nav.toc a { text-decoration:none; color:var(--muted); font-size:13px; padding:3px 11px; border:1px solid var(--line); border-radius:999px; background:var(--surface); }
+  #plan { position:fixed; left:14px; top:12px; z-index:10; padding:12px 22px; border-radius:999px; background:#0381FF; color:#fff; font-size:20px; font-weight:700; text-decoration:none; box-shadow:0 4px 16px rgba(0,0,0,.35); }
+  #plan:hover { background:#2a94ff; }
+  @media print { #plan { display:none; } }
   section { padding-top:42px; scroll-margin-top:56px; }
   .sh { display:flex; align-items:baseline; gap:10px; margin-bottom:12px; }
   .sh .n { font-family:var(--mono); font-size:13px; color:var(--bg); background:var(--ink); border-radius:6px; padding:0 8px; }
@@ -85,6 +87,7 @@
   footer { margin-top:50px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
 </style>
 
+<a id="plan" href="index.html">📊 발표 슬라이드 ↗</a>
 <div class="wrap">
   <header class="top">
     <div class="meta">기획서 · 보이스피싱 탐지 모델 · 2026-10-11 수정</div>
@@ -92,7 +95,6 @@
     <div class="oneline"><b class="l">한 줄 요약</b>기존 보이스피싱 탐지 모델은 정상 데이터가 <b>일상 잡담뿐</b>이라 진짜 은행 전화를 본 적이 없다. 예비 실험에서 진짜 금융 상담 <b>10건 중 9건을 사기로 판정</b>했다. ① 정상 데이터에 <b>진짜 금융 상담 통화(AI Hub)</b>를 추가하고, ② <b>직접 학습한 word2vec(CBOW) 임베딩 + LSTM</b> 분류 모델로 이 문제를 고친다.</div>
   </header>
     <nav class="toc" aria-label="목차">
-      <a class="back" href="index.html">← 발표 슬라이드</a>
       <a href="#s1">1 문제</a><a href="#s2">2 데이터</a><a href="#s3">3 코드·모델</a><a href="#s4">4 왜 LSTM</a><a href="#s5">5 발견</a><a href="#s6">6 바꿀 것</a><a href="#s7">7 역할</a><a href="#s8">8 일정</a><a href="#s9">9 위험</a><a href="#s10">10 발표 준비</a>
     </nav>
 
