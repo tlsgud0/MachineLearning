@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>진짜 은행 전화도 사기라고 할까? - 주제선정 발표 (슬라이드 + 대본)</title>
+<style>
+:root{--blue:#0381FF;--mid:#434343;--dark:#222222;--panel:#252525;--gray:#787878;--soft:#A6A6A6;--font:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;--mono:"Courier New",Consolas,ui-monospace,monospace;--teal:#0381FF;--navy:#000;--amber:#fff;--mint:#A6A6A6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0a0a0a;overflow:hidden;font-family:var(--font);word-break:keep-all;overflow-wrap:break-word}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+.slide{position:absolute;inset:0;display:none;width:1280px;height:720px;background:#000;color:#fff;overflow:hidden}
+.slide.active{display:block}
+.hdr{position:absolute;left:62px;right:62px;top:50px;height:30px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.hdr .c{position:absolute;left:0;right:0;text-align:center}
+h2{position:absolute;left:63px;top:102px;right:62px;height:96px;font-size:54px;font-weight:400;line-height:96px;white-space:nowrap}
+.tag{position:absolute;right:62px;top:128px;height:48px;padding:0 28px;border-radius:24px;background:var(--mid);font-size:18px;line-height:48px}
+.subtitle{position:absolute;left:63px;right:62px;top:224px;height:58px;font-size:27px;font-style:italic;line-height:58px;white-space:nowrap}
+.sub2{position:absolute;top:240px;height:52px;font-size:27px;font-style:italic;line-height:52px}
+.sub2.l{left:63px}.sub2.r2{left:676px}
+.zone{position:absolute;left:62px;right:62px;top:358px;height:298px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g2,.g2b{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g2b{grid-template-columns:576px 1fr}
+.card{border-radius:20px;overflow:hidden}
+.card.blue{background:var(--blue)}.card.mid{background:var(--mid)}.card.dark{background:var(--dark)}.card.panel{background:var(--panel)}
+.center{text-align:center}
+.k{font-size:16px;color:var(--soft)}.blue .k{color:#fff}
+.zone.g3 .card{padding:26px 26px 0}
+.big{font-size:27px;font-weight:700;line-height:1.35;margin-top:22px}
+.d{font-size:17px;line-height:1.5;color:var(--soft);margin-top:24px}.blue .d{color:#fff}
+/* cover */
+.cover h1{position:absolute;left:60px;top:127px;font-size:57px;font-weight:400;line-height:1.3}
+.cover h1 i{font-style:italic}
+.pill-lg{position:absolute;left:62px;top:349px;width:525px;height:54px;border-radius:27px;background:var(--mid);font-size:19px;line-height:54px;text-align:center}
+.cover-meta{position:absolute;left:62px;bottom:75px;font-size:18px;line-height:1.55}
+.cover-panel{position:absolute;left:639px;top:149px;width:579px;height:509px;border-radius:20px;background:var(--panel)}
+.circle-xl{position:absolute;left:142px;top:56px;width:294px;height:294px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.circle-xl svg{width:104px;height:104px}
+.badge{position:absolute;left:338px;top:246px;width:122px;height:122px;border-radius:50%;background:#fff;border:6px solid var(--panel);display:grid;place-items:center}
+.badge svg{width:58px;height:58px}
+.cover-panel .cap{position:absolute;left:0;right:0;bottom:40px;text-align:center;font-size:20px;color:var(--soft)}
+/* dataset */
+.ds{display:grid;grid-template-columns:615px 1fr;gap:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.stat{padding:26px 8px 0}
+.stat .num{font-size:50px;margin-top:16px;line-height:1.2}
+.stat .d{margin-top:22px;color:#fff;font-size:17px}
+.rows{padding:14px 20px;overflow:hidden}
+.row{background:#000;border-radius:10px;height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:17px;margin-bottom:11px;gap:12px}
+.row.blue{background:var(--blue)}
+.row .v{text-align:right}
+.rows.tight{padding:22px 24px}
+.rows.tight .row{height:54px;margin-bottom:12px}
+.rows p{font-size:17px;line-height:1.55;color:var(--soft);margin-top:10px}
+/* charts */
+.chart{padding:10px 28px}
+.ct{text-align:center;font-size:21px;margin-bottom:6px}
+.plot{display:flex;justify-content:space-around;align-items:flex-end;height:205px;border-bottom:2px solid #666;margin:0 6px}
+.col{width:34%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;height:100%}
+.col b{font-size:23px;margin-bottom:6px}
+.col i{display:block;width:100%}
+.col u{position:absolute;bottom:-34px;text-decoration:none;font-size:20px}
+.source{position:absolute;left:62px;top:664px;font-size:14px;color:var(--gray)}
+/* code/repo */
+.stackc{display:grid;gap:12px;align-content:start}
+.nb{padding:14px 26px;height:96px}
+.nb b{display:block;font-size:22px;margin-bottom:6px}
+.nb span{font-size:16px}
+.repo-card{display:flex;align-items:center;gap:16px;padding:0 24px;height:80px;color:#fff;text-decoration:none}
+.repo-card code,.repo-end code{font-family:var(--mono);font-size:17px;font-weight:700;text-decoration:underline;line-height:1.3;word-break:break-all}
+.gh svg{width:34px;height:34px;display:block}
+.code{padding:20px 28px;font-family:var(--mono);font-size:18px;line-height:1.45;white-space:pre;color:#fff;overflow:hidden}
+.code .c{color:var(--soft);font-style:italic}
+.code mark{background:var(--blue);color:#fff;font-weight:700;border-radius:3px;padding:0 4px}
+.gaps{gap:10px}
+.gap{height:93px;padding:0 26px;display:flex;justify-content:space-between;align-items:center}
+.gap b{display:block;font-size:22px;margin-bottom:4px}
+.gap span{font-size:16px;color:var(--soft)}.blue.gap span{color:#fff}
+.gap em{font-style:normal;font-size:38px;font-weight:400}
+/* models */
+.zone .model{padding:18px 22px}
+.model .k{font-size:15px}
+.mname{font-size:27px;font-weight:700;margin:4px 0 14px}
+.mini{display:flex;justify-content:center;align-items:center;gap:8px;height:34px;margin-bottom:16px}
+.mini i{display:block;width:30px;height:30px;border-radius:6px;background:#787878}
+.model.blue .mini i.s{background:#9CCBFF}.model.blue .mini i.t{background:#fff}
+.mini i.s{background:#787878}
+.mini i.r{border-radius:2px;width:36px}
+.mini i.t{background:var(--blue)}
+.mini i.w{width:44px}
+.mini em{font-style:normal;font-weight:700}
+.model p{font-size:17px;line-height:1.5;text-align:center}
+.role{font-size:16px;font-weight:700;color:var(--soft);position:absolute;left:0;right:0;bottom:18px}
+.model{position:relative}.model.blue .role{color:#fff}
+/* add */
+.add .top{height:173px}
+.addc{padding:18px 30px}
+.addc h3{font-size:25px;font-style:italic;font-weight:400;margin-bottom:12px}
+.addc p{font-size:21px;line-height:1.9}
+.addc small{font-size:15px;color:var(--soft);margin-right:10px}.blue small{color:#cfe6ff}
+.addc small.n{color:#fff;font-weight:700}.addc small.bl{color:var(--blue)}
+.addc b{font-size:23px}
+.flow{position:absolute;left:0;right:0;top:189px;height:109px;display:flex;align-items:center;padding:0 24px}
+.fb{flex:1;height:78px;border-radius:12px;background:#000;display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:1.35;padding:4px}
+.fb small{font-size:12px}
+.fb.hl{background:var(--blue);font-weight:700}
+.ar{width:24px;text-align:center;color:var(--soft);font-size:17px}
+/* closing */
+.tlpanel{height:214px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:18px 28px}
+.tlc u{display:block;font-size:19px;margin-bottom:10px}
+.tlcard{height:118px;padding:14px 22px}
+.tlcard b{display:block;font-size:23px;margin-bottom:6px}
+.tlcard span{font-size:16px;color:var(--soft)}.blue.tlcard span{color:#fff}
+.repo-end{position:absolute;left:0;right:0;top:230px;height:68px;display:flex;align-items:center;gap:18px;padding:0 28px;color:#fff;text-decoration:none}
+.repo-end code{font-size:21px;text-decoration:none}
+body{display:flex;flex-direction:column;height:100vh}
+#main{flex:1;min-height:0;display:flex}
+#view{flex:1;min-width:0;position:relative;overflow:hidden;background:#0a1319}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+#script{width:clamp(330px,31vw,470px);flex:none;background:var(--navy);color:#fff;overflow:auto;border-left:3px solid var(--teal);position:relative}
+#script.off{display:none}
+#script .top{position:sticky;top:0;background:#0b1820;padding:14px 18px;font-size:14px;line-height:1.5;color:#cfdbe1;border-bottom:1px solid #1f3442;z-index:2}
+#script .top b{color:#fff;font-size:17px;display:block;margin-bottom:2px}
+.sc{padding:16px 18px 18px;border-bottom:1px solid #1f3442;cursor:pointer;opacity:.5;transition:opacity .15s,background .15s}
+.sc:hover{opacity:.8}
+.sc.cur{opacity:1;background:#16303d;box-shadow:inset 4px 0 0 var(--amber)}
+.sc h4{font-size:15px;color:var(--amber);display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-weight:700}
+.sc h4 span{color:var(--mint);font-weight:400;white-space:nowrap}
+.sc p{font-size:17px;line-height:1.8}
+#bar{flex:none;height:44px;display:flex;justify-content:center;align-items:center;gap:10px;background:#050b0f;color:#cfdbe1;font:14px var(--font);flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+#bar button{background:#1d3340;color:#fff;border:0;border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+#bar button:hover{background:var(--teal)}
+#bar button:focus-visible,.sc:focus-visible{outline:2px solid var(--amber)}
+#count{min-width:70px;text-align:center}
+@media (max-width:900px){
+  #main{flex-direction:column}
+  #script{width:auto;height:42%;border-left:0;border-top:3px solid var(--teal)}
+  #bar .hint{display:none}
+}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff;display:block}
+  #main{display:block}
+  #view{overflow:visible;background:#fff}
+  #stage{position:static;transform:none!important;width:1280px;height:auto;box-shadow:none}
+  .slide{display:block!important;position:relative;page-break-after:always;break-after:page}
+  #bar,#script{display:none!important}
+}
+
+
+#view{background:#0a0a0a}
+#script{background:#000;border-left:3px solid var(--blue)}
+#script .top{background:#0d0d0d;border-bottom:1px solid #2a2a2a;color:#bbb}
+.sc{border-bottom:1px solid #2a2a2a}
+.sc.cur{background:#161616;box-shadow:inset 4px 0 0 var(--blue)}
+.sc h4{color:#6db3ff}.sc h4 span{color:#9a9a9a}
+#bar{background:#000}#bar button{background:#2a2a2a}#bar button:hover{background:var(--blue)}
+</style></head>
+<body>
+<div id="main">
+  <div id="view"><div id="stage">
+<section class="slide cover" data-title="표지">
+  <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">주제선정 발표</span><span class="r">01</span></div>
+  <h1>진짜 은행 전화도<br><i>사기라고 할까?</i></h1>
+  <div class="pill-lg">정상 데이터의 한계를 찾고 개선하기</div>
+  <div class="cover-meta">NLP 미니프로젝트 #1<br>주제선정 발표 · 2인 1조<br>2026.10.13</div>
+  <div class="cover-panel">
+    <div class="circle-xl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg></div>
+    <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0381FF" d="M12 2L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/></svg></div>
+    <div class="cap">정상 통화 &nbsp;vs&nbsp; 사기 통화</div>
+  </div>
+</section>
+<section class="slide " data-title="문제 정의">
+  <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">문제 정의</span><span class="r">02</span></div>
+  <h2>문제: 진짜 은행 전화도 사기?</h2><div class="subtitle">정확도가 높은 기존 모델도 ‘진짜 금융 통화’는 못 알아볼 수 있다</div>
+  
+<div class="zone g3">
+  <div class="card blue center"><div class="k">누구를 위해</div><div class="big">은행·카드사 전화를<br>자주 받는 사람</div><div class="d">특히 부모님 세대</div></div>
+  <div class="card mid center"><div class="k">무엇을 풀어</div><div class="big">사기 전화 vs<br>진짜 금융 전화</div><div class="d">정상 데이터가 일상 잡담뿐이라 금융 통화를 본 적이 없음</div></div>
+  <div class="card dark center"><div class="k">안 풀면 잃는 것</div><div class="big">경고를<br>무시하게 됨</div><div class="d">진짜 전화마다 경고가 울리면 진짜 사기도 못 막음</div></div>
+</div>
+</section>
+<section class="slide " data-title="훈련할 데이터셋">
+  <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">훈련할 데이터셋</span><span class="r">03</span></div>
+  <h2>훈련할 데이터셋</h2><span class="tag">필수 ① 데이터셋</span>
+  
+<div class="sub2 l">데이터 규모</div><div class="sub2 r2">출처와 내용</div>
+<div class="zone ds">
+  <div class="stats">
+    <div class="card dark center stat"><div class="k">기존 · 피싱</div><div class="num">609</div><div class="d">사기 통화 녹취록</div></div>
+    <div class="card mid center stat"><div class="k">기존 · 정상</div><div class="num">609</div><div class="d">일상 대화</div></div>
+    <div class="card blue center stat"><div class="k">추가 · 정상</div><div class="num">100+</div><div class="d">진짜 금융 상담 통화</div></div>
+  </div>
+  <div class="card mid panel rows">
+    <div class="row "><span>기존 · 피싱</span><span class="v">금융감독원 공개 음성 변환</span></div>
+    <div class="row "><span>기존 · 정상</span><span class="v">일상 대화 (KorCCViD v1.3)</span></div>
+    <div class="row "><span>추가 · 정상</span><span class="v">조원 직접 작성 대본</span></div>
+    <div class="row "><span>공통 조건</span><span class="v">같은 데이터 · 같은 분할</span></div>
+  </div>
+</div>
+</section>
+<section class="slide " data-title="데이터 단서">
+  <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">데이터 단서</span><span class="r">04</span></div>
+  <h2>모델은 ‘금융 단어’를 배운다</h2><div class="subtitle">정상 통화에는 금융 단어가 거의 없고 길이도 훨씬 짧다</div>
+  
+<div class="zone g2">
+  <div class="card panel chart"><div class="ct">‘계좌’가 들어간 통화 비율 (%)</div>
+  <div class="plot">
+    <div class="col"><b>0.3</b><i style="height:3px;background:#787878"></i><u>정상</u></div>
+    <div class="col"><b>39.9</b><i style="height:170px;background:#0381FF"></i><u>피싱</u></div>
+  </div></div>
+  <div class="card panel chart"><div class="ct">통화 평균 길이 (글자)</div>
+  <div class="plot">
+    <div class="col"><b>124</b><i style="height:23px;background:#787878"></i><u>정상</u></div>
+    <div class="col"><b>923</b><i style="height:170px;background:#0381FF"></i><u>피싱</u></div>
+  </div></div>
+</div>
+<div class="source">KorCCViD v1.3 (609 + 609) 직접 계산</div>
+</section>
+<section class="slide " data-title="참고 코드">
+  <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">참고 코드</span><span class="r">05</span></div>
+  <h2>참고 코드와 GitHub</h2><span class="tag">필수 ② 코드 일부</span>
+  
+<div class="sub2 l">분석한 노트북 2종</div><div class="sub2 r2" style="left:649px">KoBERT 노트북 코드 일부</div>
+<div class="zone g2">
+  <div class="stackc">
+    <div class="card blue nb"><b>① KoBERT 노트북</b><span>사전학습 KoBERT + 분류층 · 앞 64토큰만 사용</span></div>
+    <div class="card mid nb"><b>② Augmented 노트북</b><span>LSTM·BiLSTM·CNN 등 6종 × 임베딩 2종</span></div>
+    <a class="card dark repo-card" href="https://github.com/selfcontrol7/Korean_Voice_Phishing_Detection" target="_blank" rel="noopener"><span class="gh"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg></span><code>github.com/selfcontrol7/Korean_Voice_Phishing_Detection</code></a>
+  </div>
+  <pre class="card panel code"><span class="c"># KoBERT/Korean_Text_classification</span>
+<span class="c">#   _with_KoBERT.ipynb</span>
+<mark>max_len = 64</mark>
+batch_size = 32
+num_epochs = 10
+learning_rate = 5e-5
+
+<span class="c"># 통화를 앞 64토큰으로 자름</span>
+<span class="c"># → 뒷부분은 보지 못함</span></pre>
+</div>
+</section>
+<section class="slide " data-title="코드 분석">
+  <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">코드 분석</span><span class="r">06</span></div>
+  <h2>코드 분석: 비어 있는 곳</h2><div class="subtitle">저장소 v2 문서도 ‘출처와 라벨이 완벽히 연관’된 한계를 밝히고 있다</div>
+  
+<div class="zone g2b">
+  <pre class="card panel code"><span class="c"># Augmented 노트북 (CNN / LSTM 공통)</span>
+model.add(Embedding(
+    max_words, embedding_dim,
+    weights=[embedding_matrix],
+    input_length=max_len,
+    <mark>trainable=False))</mark>
+
+<span class="c"># 임베딩 학습 안 함 → 값을 그대로 고정</span></pre>
+  <div class="stackc gaps">
+    <div class="card mid gap"><div><b>정상 = 잡담뿐</b><span>금융 상담 통화가 없다</span></div><em>01</em></div>
+    <div class="card blue gap"><div><b>임베딩을 학습하지 않음</b><span>직접 학습한 임베딩과의 비교가 빠짐</span></div><em>02</em></div>
+    <div class="card mid gap"><div><b>앞 64토큰만 사용</b><span>KoBERT는 사전학습이라 내부를 볼 수 없다</span></div><em>03</em></div>
+  </div>
+</div>
+</section>
+<section class="slide " data-title="모델 원리">
+  <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">모델 원리</span><span class="r">07</span></div>
+  <h2>모델 원리 분석</h2><span class="tag">필수 ③ 모델</span><div class="subtitle">KoBERT는 사전학습 모델이라 비교용 기준선(참고)으로만 사용</div>
+  
+<div class="zone g3">
+  <div class="card blue center model"><div class="k">임베딩 학습</div><div class="mname">word2vec (CBOW)</div><div class="mini"><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><em>→</em><i class="t"></i></div><p>주변 단어로 가운데 단어를 맞히며 단어 벡터를 학습. 비슷한 문맥의 단어는 비슷한 벡터가 됨</p><div class="role">역할: 임베딩 직접 학습</div></div>
+  <div class="card mid center model"><div class="k">패턴 감지</div><div class="mname">CNN</div><div class="mini"><i class="r"></i><i class="r t"></i><i class="r t"></i><i class="r t"></i><i class="r"></i><i class="r"></i></div><p>커널(3)이 연속 3단어를 훑어 표현 패턴을 잡고, 맥스 풀링으로 강한 신호만 남김</p><div class="role">역할: 분류 모델 (기본)</div></div>
+  <div class="card dark center model"><div class="k">흐름 기억</div><div class="mname">LSTM</div><div class="mini"><i class="t w"></i><em>→</em><i class="t w"></i><em>→</em><i class="t w"></i><em>→</em><i class="t w"></i></div><p>문장을 순서대로 읽으며 게이트로 앞 내용을 기억하거나 잊음</p><div class="role">역할: 분류 모델 (비교)</div></div>
+</div>
+</section>
+<section class="slide " data-title="추가할 기능">
+  <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">추가할 기능</span><span class="r">08</span></div>
+  <h2>추가할 기능 두 가지</h2><span class="tag">필수 ④ 추가할 기능</span><div class="subtitle">NLP 포함: 한국어 통화 텍스트 → 형태소 분석 → 임베딩 학습 → CNN/LSTM 분류</div>
+  
+<div class="zone add">
+  <div class="g2 top">
+    <div class="card blue addc"><h3>① 데이터</h3><p><small>기존</small> 정상 = 잡담만<br><small class="n">변경</small> <b>잡담 + 진짜 금융 상담 통화</b></p></div>
+    <div class="card panel addc"><h3>② 임베딩</h3><p><small>기존</small> 고정된 무작위 / FastText<br><small class="n bl">변경</small> <b>word2vec(CBOW)로 직접 학습</b></p></div>
+  </div>
+  <div class="card panel flow"><div class="fb">녹취록</div><span class="ar">→</span><div class="fb">전처리<br><small>(형태소·조사 제거)</small></div><span class="ar">→</span><div class="fb hl">임베딩<br><small>(직접 학습)</small></div><span class="ar">→</span><div class="fb">CNN 또는<br>LSTM</div><span class="ar">→</span><div class="fb">분류층</div><span class="ar">→</span><div class="fb">피싱 / 정상</div></div>
+</div>
+</section>
+<section class="slide " data-title="비교 실험">
+  <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">비교 실험</span><span class="r">09</span></div>
+  <h2>비교 실험 설계</h2>
+  
+<div class="sub2 l">실험 A · 데이터 효과</div><div class="sub2 r2" style="left:649px">실험 B · 임베딩 효과</div>
+<div class="zone g2">
+  <div class="card mid panel rows tight">
+    <div class="row "><span>잡담만</span><span class="v">F1 ? · 오탐 ? ↑ 예상</span></div>
+    <div class="row blue"><span>잡담 + 금융 통화</span><span class="v">F1 ? 유지 · 오탐 ? ↓ 예상</span></div>
+    <p>같은 모델 · 같은 임베딩<br>오탐 = 따로 떼어 둔 금융 통화를 사기로 착각한 비율</p>
+  </div>
+  <div class="card mid panel rows tight">
+    <div class="row "><span>무작위 고정</span><span class="v">F1 ? · 오탐 ?</span></div>
+    <div class="row "><span>위키 FastText</span><span class="v">F1 ? · 오탐 ?</span></div>
+    <div class="row blue"><span>직접 학습 word2vec</span><span class="v">F1 ? · 오탐 ?</span></div>
+    <p>같은 CNN · 같은 데이터<br>직접 학습이 FastText보다 낮아도 ‘임베딩 기여도 분석’으로 정리</p>
+  </div>
+</div>
+<div class="source">결과는 실험 전이라 ‘?’로 두었고, 화살표는 예상</div>
+</section>
+<section class="slide " data-title="일정과 마무리">
+  <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">일정과 마무리</span><span class="r">10</span></div>
+  <h2>일정과 마무리</h2><div class="subtitle">정상 데이터에 진짜 금융 통화를 추가하고, 직접 학습한 임베딩과 비교한다</div>
+  
+<div class="zone end">
+  <div class="card panel tlpanel">
+    <div class="tlc"><u>10/13</u><div class="card blue tlcard"><b>주제선정 발표</b><span>문제·데이터·코드·추가 기능</span></div></div>
+    <div class="tlc"><u>발표 후</u><div class="card mid tlcard"><b>실험 진행</b><span>금융 통화 대본 → 실험 A → B</span></div></div>
+    <div class="tlc"><u>14주차</u><div class="card mid tlcard"><b>최종 발표 · 시연</b><span>통화 문장 입력 → 피싱 확률</span></div></div>
+  </div>
+  <a class="card blue repo-end" href="https://github.com/selfcontrol7/Korean_Voice_Phishing_Detection" target="_blank" rel="noopener"><span class="gh"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg></span><code>코드: github.com/selfcontrol7/Korean_Voice_Phishing_Detection</code></a>
+</div>
+</section></div></div>
+  <aside id="script" aria-label="발표 대본"></aside>
+</div>
+<div id="bar">
+  <button id="prev" aria-label="이전 슬라이드">◀ 이전</button><span id="count"></span><button id="next" aria-label="다음 슬라이드">다음 ▶</button>
+  <button id="nt">대본 보기/숨기기 (N)</button><button id="fs">전체화면 (F)</button>
+  <span class="hint" style="opacity:.6;margin-left:8px">← → 키로 이동</span>
+</div>
+<script>var NOTES=["[약 0:20] 안녕하세요, 주제선정 발표를 시작하겠습니다. 저희 주제는 '진짜 은행 전화도 사기라고 할까?'입니다. 기존 보이스피싱 탐지 모델을 열어 보고, 비어 있는 부분을 찾아 채워 보려고 합니다.", "[약 0:35] 먼저 문제입니다. 기존 탐지 모델은 정확도가 매우 높다고 알려져 있지만, 정상 통화 데이터가 일상 잡담뿐입니다. 그래서 은행이나 카드사의 진짜 안내 전화를 본 적이 없습니다. 진짜 전화마다 경고가 울리면 사람들은 경고를 무시하게 되고, 결국 진짜 사기도 못 막습니다. 그래서 사기 전화와 진짜 금융 전화를 구분하려고 합니다.", "[약 0:35] 훈련할 데이터셋입니다. 저장소의 KorCCViD 1.3을 쓰고, 사기 통화 녹취록 609개와 정상 통화 609개입니다. 사기 통화는 금융감독원 공개 음성을 텍스트로 바꾼 것이고, 정상 통화는 영화, 아르바이트, 학식 같은 일상 대화입니다. 여기에 진짜 금융 상담 통화 대본을 100개 이상 직접 써서 정상 데이터로 추가합니다.", "[약 0:30] 이 데이터를 직접 열어 계산해 봤습니다. '계좌'라는 단어는 정상 통화의 0.3퍼센트에만 나오지만 사기 통화에는 39.9퍼센트에 나옵니다. 평균 길이도 정상은 124자, 사기는 923자입니다. 즉 모델은 사기 수법이 아니라, 금융 얘기냐 잡담이냐를 배우고 있을 가능성이 큽니다.", "[약 0:40] 참고 코드입니다. 저장소 주소는 화면에 적은 대로이고, 제출 자료에도 링크를 넣었습니다. 노트북은 두 개를 분석했습니다. KoBERT 노트북은 사전학습된 KoBERT에 분류층을 붙인 모델이고, 오른쪽 코드처럼 max_len이 64라서 앞 64토큰만 봅니다. Augmented 노트북은 LSTM, BiLSTM, CNN 등 모델 여섯 종류를 임베딩 두 종류와 조합해 비교합니다.", "[약 0:40] 코드를 분석해 보니 비어 있는 곳이 세 군데였습니다. 첫째, 정상 데이터에 금융 통화가 없습니다. 둘째, 왼쪽 코드처럼 Embedding 층이 trainable이 False라서, 무작위 값이나 FastText 값을 그대로 고정해 쓰고 직접 학습한 임베딩과의 비교가 빠져 있습니다. 셋째, KoBERT는 앞 64토큰만 보고 사전학습 모델이라 내부를 살펴보기 어렵습니다.", "[약 0:45] 모델의 원리입니다. word2vec의 CBOW는 주변 단어로 가운데 단어를 맞히면서 단어 벡터, 즉 임베딩을 학습합니다. CNN은 커널이 연속된 세 단어씩 훑으며 표현 패턴을 잡고, 맥스 풀링으로 강한 신호만 남깁니다. LSTM은 문장을 순서대로 읽으면서 게이트로 앞 내용을 기억하거나 잊습니다. KoBERT는 비교용 기준선으로만 쓰겠습니다.", "[약 0:45] 추가할 기능은 두 가지입니다. 첫째, 정상 데이터에 진짜 금융 상담 통화를 추가합니다. 감정 분석에서 남자 데이터에 여자 데이터를 추가하는 것과 같은 구조입니다. 둘째, 고정된 임베딩 대신 word2vec CBOW로 직접 학습한 임베딩을 CNN과 LSTM에 끼워 넣습니다. 형태소 분석, 임베딩 학습, 분류를 모두 다루는 자연어처리 과제입니다.", "[약 0:30] 두 가지 실험으로 확인합니다. 실험 A는 정상 데이터가 잡담뿐일 때와 금융 통화를 더했을 때를 비교해, 따로 떼어 둔 금융 통화를 사기로 착각하는 비율이 줄어드는지 봅니다. 실험 B는 같은 CNN에서 세 가지 임베딩을 비교합니다. 결과는 실험 전이라 물음표로 두었습니다.", "[약 0:30] 일정입니다. 발표 후 대본을 쓰고 실험 A와 B를 진행해서, 14주차 최종 발표에서는 통화 문장을 넣으면 피싱 확률이 나오는 시연을 보여드리겠습니다. 정리하면, 정상 데이터에 진짜 금융 통화를 추가하고 직접 학습한 임베딩을 비교해 진짜 은행 전화와 사기 전화를 구분하는 것이 목표입니다. 코드 주소는 화면과 같습니다. 감사합니다."];</script>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll(".slide")), stage=document.getElementById("stage");
+  var view=document.getElementById("view"), panel=document.getElementById("script"), count=document.getElementById("count"), i=0, items=[];
+  function body(t){return t.replace(/^\[.*?\]\s*/,"")}
+  function build(){
+    var total=0; NOTES.forEach(function(t){total+=body(t).length});
+    var lo=(total/330).toFixed(1), hi=(total/280).toFixed(1);
+    var top=document.createElement("div"); top.className="top";
+    top.innerHTML="<b>발표 대본</b>총 "+total.toLocaleString("ko-KR")+"자 · 예상 약 "+lo+"~"+hi+"분 (제한 7분)<br>슬라이드를 누르거나 ← → 로 이동";
+    panel.appendChild(top);
+    NOTES.forEach(function(t,k){
+      var m=t.match(/^\[(.*?)\]\s*(.*)$/,"s")||[0,"",t];
+      var d=document.createElement("div"); d.className="sc"; d.tabIndex=0; d.setAttribute("role","button");
+      var h=document.createElement("h4"); h.textContent=(k+1)+". "+(slides[k]?slides[k].getAttribute("data-title"):"");
+      var tm=document.createElement("span"); tm.textContent=m[1]; h.appendChild(tm);
+      var p=document.createElement("p"); p.textContent=m[2];
+      d.appendChild(h); d.appendChild(p);
+      d.addEventListener("click",function(){show(k)});
+      d.addEventListener("keydown",function(e){if(e.key==="Enter"){e.stopPropagation();show(k)}});
+      panel.appendChild(d); items.push(d);
+    });
+  }
+  function fit(){
+    var w=view.clientWidth,h=view.clientHeight,s=Math.min(w/1280,h/720);
+    stage.style.transform="translate("+((w-1280*s)/2)+"px,"+((h-720*s)/2)+"px) scale("+s+")";
+  }
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(el,k){el.classList.toggle("active",k===i)});
+    items.forEach(function(el,k){el.classList.toggle("cur",k===i)});
+    count.textContent=(i+1)+" / "+slides.length;
+    var cur=items[i], top=panel.querySelector(".top");
+    if(cur&&panel.offsetParent!==null){ panel.scrollTo({top:Math.max(0,cur.offsetTop-top.offsetHeight),behavior:"smooth"}); }
+    try{history.replaceState(null,"","#"+(i+1))}catch(e){}
+  }
+  function togglePanel(){panel.classList.toggle("off");fit();if(!panel.classList.contains("off"))show(i)}
+  function fs(){ if(document.fullscreenElement){document.exitFullscreen()}else{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()} }
+  document.addEventListener("keydown",function(e){
+    var k=e.key;
+    if(k==="ArrowRight"||k==="PageDown"||k===" "){e.preventDefault();show(i+1)}
+    else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();show(i-1)}
+    else if(k==="Home"){show(0)}else if(k==="End"){show(slides.length-1)}
+    else if(k==="n"||k==="N"){togglePanel()}
+    else if(k==="f"||k==="F"){fs()}
+  });
+  stage.addEventListener("click",function(e){ if(e.target.closest("a"))return; var r=stage.getBoundingClientRect(); show(i+(e.clientX<r.left+r.width/2?-1:1)); });
+  document.getElementById("prev").onclick=function(){show(i-1)};
+  document.getElementById("next").onclick=function(){show(i+1)};
+  document.getElementById("nt").onclick=togglePanel;
+  document.getElementById("fs").onclick=fs;
+  build();
+  if("ResizeObserver" in window){new ResizeObserver(fit).observe(view)}
+  addEventListener("resize",fit); fit();
+  var h=parseInt((location.hash||"").slice(1),10); show(isNaN(h)?0:h-1);
+})();
+</script>
+</body></html>
