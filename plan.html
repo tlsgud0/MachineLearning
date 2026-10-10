@@ -1,0 +1,294 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>보이스피싱 기획서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg:#f6f5f1; --surface:#fff; --surface-2:#eeece6; --ink:#1d2025; --muted:#5d636d; --line:#dcd9d0;
+    --ok:#0b7a55; --ok-bg:#dcf1e8; --warn:#955200; --warn-bg:#fbecd2; --bad:#a8322b; --bad-bg:#f9dedb; --info:#1f5fae; --info-bg:#e2edfa;
+    --accent:#0b6b80; --accent-bg:#dff0f4;
+    --font:'IBM Plex Sans KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+    --mono:'JetBrains Mono','D2Coding',ui-monospace,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#14161a; --surface:#1b1e24; --surface-2:#242830; --ink:#e8eaee; --muted:#9ba2ae; --line:#2f343d;
+      --ok:#4cc9a0; --ok-bg:#143329; --warn:#f0a94a; --warn-bg:#37290f; --bad:#f0837b; --bad-bg:#3b1c19; --info:#78b0f2; --info-bg:#17293f;
+      --accent:#56c1d8; --accent-bg:#122e36; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#14161a; --surface:#1b1e24; --surface-2:#242830; --ink:#e8eaee; --muted:#9ba2ae; --line:#2f343d;
+    --ok:#4cc9a0; --ok-bg:#143329; --warn:#f0a94a; --warn-bg:#37290f; --bad:#f0837b; --bad-bg:#3b1c19; --info:#78b0f2; --info-bg:#17293f;
+    --accent:#56c1d8; --accent-bg:#122e36; color-scheme:dark;
+  }
+  * { box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:var(--font); font-size:15px; line-height:1.7; padding-inline:16px; padding-block:0 72px; word-break:keep-all; overflow-wrap:break-word; }
+  .wrap { max-width:980px; margin-inline:auto; }
+  h1,h2,h3 { text-wrap:balance; line-height:1.3; margin:0; }
+  p { margin:0 0 .7em; }
+  code,.mono { font-family:var(--mono); font-size:.86em; background:var(--surface-2); padding:.05em .35em; border-radius:4px; }
+  a { color:var(--accent); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  header.top { padding-block:40px 6px; }
+  .meta { font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.04em; margin-bottom:10px; }
+  h1 { font-size:clamp(26px,5vw,36px); font-weight:700; letter-spacing:-.01em; }
+  .oneline { background:var(--accent-bg); border-left:3px solid var(--accent); border-radius:6px; padding:12px 16px; margin-top:18px; }
+  .oneline b.l { font-size:12px; letter-spacing:.04em; color:var(--accent); display:block; }
+  nav.toc { position:sticky; top:0; z-index:5; display:flex; flex-wrap:nowrap; overflow-x:auto; gap:6px; margin:16px -16px 0; padding:10px 16px; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.toc a.back { color:var(--bg); background:var(--ink); border-color:var(--ink); font-weight:500; }
+  nav.toc a { white-space:nowrap; }
+  nav.toc a { text-decoration:none; color:var(--muted); font-size:13px; padding:3px 11px; border:1px solid var(--line); border-radius:999px; background:var(--surface); }
+  section { padding-top:42px; scroll-margin-top:56px; }
+  .sh { display:flex; align-items:baseline; gap:10px; margin-bottom:12px; }
+  .sh .n { font-family:var(--mono); font-size:13px; color:var(--bg); background:var(--ink); border-radius:6px; padding:0 8px; }
+  h2 { font-size:21px; font-weight:700; }
+  .chip { display:inline-block; font-size:12px; line-height:1.6; padding:0 10px; border-radius:999px; font-weight:500; white-space:nowrap; }
+  .chip.ok { color:var(--ok); background:var(--ok-bg); } .chip.warn { color:var(--warn); background:var(--warn-bg); }
+  .chip.bad { color:var(--bad); background:var(--bad-bg); } .chip.info { color:var(--info); background:var(--info-bg); }
+  .scroll { overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+  .scroll.plain { border:0; background:none; }
+  table { border-collapse:collapse; width:100%; min-width:620px; font-size:14px; }
+  th,td { text-align:left; padding:9px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; font-weight:500; color:var(--muted); background:var(--surface-2); letter-spacing:.03em; }
+  tr:last-child td { border-bottom:0; }
+  td.num { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+  .three { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 18px; min-width:0; }
+  .card .k { font-size:12px; font-weight:700; letter-spacing:.04em; color:var(--muted); margin-bottom:4px; }
+  .card.hl { border-top:3px solid var(--accent); }
+  .card h3 { font-size:16px; margin-bottom:6px; }
+  .card ul, .card ol { margin:0; padding-left:1.2em; font-size:14px; } .card li { margin-bottom:3px; }
+  .bars { display:grid; gap:8px; margin-top:14px; }
+  .br { display:grid; grid-template-columns:7.5em minmax(0,1fr) 5.2em; gap:10px; align-items:center; font-size:13px; }
+  .br .tr { height:14px; background:var(--surface-2); border-radius:3px; overflow:hidden; }
+  .br .tr i { display:block; height:100%; background:var(--accent); border-radius:3px; }
+  .br .tr i.b { background:var(--bad); }
+  .br .v { font-family:var(--mono); text-align:right; font-variant-numeric:tabular-nums; }
+  .cap { font-size:13px; color:var(--muted); margin:8px 0 0; }
+  pre.code { margin:0; font-family:var(--mono); font-size:13px; line-height:1.6; white-space:pre-wrap; }
+  svg.diagram { display:block; min-width:760px; width:100%; height:auto; color:var(--muted); }
+  .bx { fill:var(--surface); stroke:var(--line); stroke-width:1.5; } .bx.new { stroke:var(--accent); stroke-width:2.2; fill:var(--accent-bg); }
+  .t1 { fill:var(--ink); font-family:var(--font); font-size:13px; font-weight:500; } .t2 { fill:var(--muted); font-family:var(--font); font-size:11.5px; }
+  .ln { stroke:currentColor; stroke-width:1.5; fill:none; }
+  .tl { display:grid; gap:0; border-left:2px solid var(--line); margin-left:8px; }
+  .tl .s { position:relative; padding:0 0 18px 22px; }
+  .tl .s::before { content:""; position:absolute; left:-7px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--accent); border:2px solid var(--bg); }
+  .tl .s.big::before { background:var(--warn); }
+  .tl .when { font-family:var(--mono); font-size:13px; font-weight:600; }
+  .q { color:var(--muted); font-size:13px; }
+  .seq { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .seq span { font-size:13px; padding:4px 9px; border-radius:6px; border:1px solid var(--line); background:var(--surface); }
+  .seq span b { display:block; font-family:var(--mono); font-size:11px; font-weight:600; color:var(--muted); }
+  .seq span.hot { border-color:var(--bad); background:var(--bad-bg); } .seq span.hot b { color:var(--bad); }
+  footer { margin-top:50px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="meta">기획서 · 보이스피싱 탐지 모델 · 2026-10-11 수정</div>
+    <h1>진짜 은행 전화도 사기라고 할까?</h1>
+    <div class="oneline"><b class="l">한 줄 요약</b>기존 보이스피싱 탐지 모델은 정상 데이터가 <b>일상 잡담뿐</b>이라 진짜 은행 전화를 본 적이 없다. 예비 실험에서 진짜 금융 상담 <b>10건 중 9건을 사기로 판정</b>했다. ① 정상 데이터에 <b>진짜 금융 상담 통화(AI Hub)</b>를 추가하고, ② <b>직접 학습한 word2vec(CBOW) 임베딩 + LSTM</b> 분류 모델로 이 문제를 고친다.</div>
+  </header>
+    <nav class="toc" aria-label="목차">
+      <a class="back" href="index.html">← 발표 슬라이드</a>
+      <a href="#s1">1 문제</a><a href="#s2">2 데이터</a><a href="#s3">3 코드·모델</a><a href="#s4">4 왜 LSTM</a><a href="#s5">5 발견</a><a href="#s6">6 바꿀 것</a><a href="#s7">7 역할</a><a href="#s8">8 일정</a><a href="#s9">9 위험</a><a href="#s10">10 발표 준비</a>
+    </nav>
+
+  <section id="s1"><div class="sh"><span class="n">1</span><h2>문제 정의</h2></div>
+    <div class="three">
+      <div class="card hl"><div class="k">누구를 위해</div>은행·카드사 전화를 자주 받는 일반인, 특히 부모님 세대</div>
+      <div class="card hl"><div class="k">무엇을 풀어</div>사기 전화와 <b>진짜 금융 전화</b>를 구분</div>
+      <div class="card hl"><div class="k">안 풀면 잃는 것</div>진짜 전화마다 경고가 울리면 경고를 무시하게 되고, 결국 진짜 사기도 못 막음</div>
+    </div>
+  </section>
+
+  <section id="s2"><div class="sh"><span class="n">2</span><h2>데이터셋</h2></div>
+    <div class="scroll"><table>
+      <thead><tr><th>구분</th><th>데이터</th><th>출처</th><th>학습</th><th>평가</th></tr></thead>
+      <tbody>
+        <tr><td>피싱</td><td>사기 통화 녹취록</td><td>금융감독원 공개 음성 → 텍스트 (GitHub <code>KorCCVi_v2.csv</code>)</td><td class="num">414</td><td class="num">93</td></tr>
+        <tr><td>정상 · 잡담</td><td><b>일상 잡담</b> (여행, 뉴스, 음식 …)</td><td>국립국어원 일상대화 말뭉치 (같은 파일, 2,232개 중 609개 무작위)</td><td class="num">487</td><td class="num">122</td></tr>
+        <tr><td><b>정상 · 금융 상담</b> <span class="chip ok">추가</span></td><td><b>진짜 금융 상담 통화</b> (본인 확인, 계좌 조회, 이체, 대출 …)</td><td>AI Hub 민원(콜센터) 질의응답 · 금융보험 (전체 18,342 대화)</td><td class="num">299</td><td class="num">294</td></tr>
+      </tbody></table></div>
+    <div class="bars" role="img" aria-label="출처별 전체 개수: 피싱 507, 잡담 609, 금융 상담 593">
+      <div class="br"><span>피싱</span><span class="tr"><i class="b" style="width:83.3%"></i></span><span class="v">507</span></div>
+      <div class="br"><span>정상 · 잡담</span><span class="tr"><i style="width:100%"></i></span><span class="v">609</span></div>
+      <div class="br"><span>정상 · 금융</span><span class="tr"><i style="width:97.4%"></i></span><span class="v">593</span></div>
+    </div>
+    <p class="cap">피싱과 잡담은 8:2로 나눴고, 금융 상담 평가용은 AI Hub의 <b>Validation 폴더에서만</b> 뽑아 학습 데이터와 겹치지 않는다. 모든 모델은 <b>같은 데이터, 같은 분할</b>로 비교한다.</p>
+
+    <h3 style="font-size:16px;margin:20px 0 8px">전처리 (세 데이터에 똑같이 적용) <span class="chip ok">완료 · prep.py</span></h3>
+    <div class="three" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="card"><ol>
+        <li><b>대화를 한 줄로</b>: AI Hub는 대화 번호별로 문장을 이어 붙이고 화자 표시 제거 (피싱 데이터 형태에 맞춤)</li>
+        <li><b>한글과 공백만 남김</b>: 문장 부호, <code>~</code>, 줄바꿈, 숫자, 가림 표시(000, OOO, XXX) 제거</li>
+        <li><b>형태소 분석 후 조사 제거</b>: Kiwi 사용. "계좌에서 이체해 드렸습니다" → <code>계좌 이체 해 드렸 습니다</code></li>
+        <li><b>중복 제거</b></li>
+        <li><b>길이 맞추기</b>: 모두 앞 100개 형태소로 자르고, 더 짧은 샘플은 제외</li></ol></div>
+      <div class="card"><div class="k">왜 이렇게 했나</div><ul>
+        <li>기존 노트북 데이터(<code>KorCCViD_v1.3_fullcleansed.csv</code>)는 이미 전처리된 파일이고, <b>전처리 코드가 저장소에 없다.</b> 그래서 원본(<code>KorCCVi_v2.csv</code>)에서 다시 시작해 세 데이터에 같은 처리를 적용했다.</li>
+        <li>형식이 다르면 모델이 내용 대신 <b>형식 차이로 맞힌다.</b> (예: <code>~</code> 유무만으로 98.1%)</li>
+        <li>원래 길이가 잡담 약 2,100 / 피싱 약 590 / 금융 약 180 형태소로 달라서, 그대로 두면 <b>길이로 맞힌다.</b> 이 과정에서 짧은 피싱 녹취 185개가 빠졌다.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="s3"><div class="sh"><span class="n">3</span><h2>참고 코드와 모델 분석</h2></div>
+    <p>저장소: <a href="https://github.com/selfcontrol7/Korean_Voice_Phishing_Detection" target="_blank" rel="noopener">selfcontrol7/Korean_Voice_Phishing_Detection</a> (코드 MIT 라이선스, 데이터는 금감원·국립국어원 조건을 따름)</p>
+    <div class="scroll"><table>
+      <thead><tr><th>노트북</th><th>구현된 것</th><th>구현되지 않은 것</th></tr></thead>
+      <tbody>
+        <tr><td><code>KoBERT/Korean_Text_classification_with_KoBERT.ipynb</code></td><td>KoBERT + 분류층, 앞 64토큰 (<code>max_len=64</code>)</td><td>정상 데이터에 금융 통화 없음. 사전학습 모델이라 임베딩이 블랙박스</td></tr>
+        <tr><td><code>Optimized_models/BT DL models for Korean Vishing_Augmented.ipynb</code></td><td>LSTM 등 여러 분류 모델 × 임베딩(초기화만 / 위키 FastText) 비교</td><td><b>직접 학습한 임베딩 없음.</b> 모든 <code>Embedding</code> 층이 <code>trainable=False</code>, word2vec 학습 코드 없음</td></tr>
+      </tbody></table></div>
+
+    <div class="three" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <div class="card"><div class="k">기존 코드 · Augmented 노트북</div><pre class="code">model.add(Embedding(
+    max_words, embedding_dim,
+    weights=[embedding_matrix],  # 초기화만 / FastText
+    input_length=max_len,
+    trainable=False))</pre><div class="q">임베딩을 학습하지 않고 값을 그대로 고정</div></div>
+      <div class="card hl"><div class="k">우리 코드 (계획)</div><pre class="code">w2v = Word2Vec(train_tokens, sg=0)  # CBOW
+model.add(Embedding(
+    vocab_size, embedding_dim,
+    weights=[w2v_matrix],         # 직접 학습
+    input_length=100))
+model.add(LSTM(128))              # 한 방향
+model.add(Dense(1, activation='sigmoid'))</pre><div class="q">word2vec은 <b>학습 데이터로만</b> 학습 (평가 데이터 누출 방지)</div></div>
+    </div>
+
+    <h3 style="font-size:16px;margin:18px 0 8px">모델 원리 분석</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>모델</th><th>원리</th><th>우리 프로젝트에서의 역할</th><th>기존 코드</th></tr></thead>
+      <tbody>
+        <tr><td><b>word2vec (CBOW)</b></td><td>주변 단어로 가운데 단어를 맞히며 단어 벡터(임베딩)를 학습한다. 비슷한 문맥에 나오는 단어는 비슷한 벡터가 된다. ("대출" ≈ "이체")</td><td><b>임베딩</b>: 형태소 → 숫자 벡터</td><td><span class="chip bad">없음</span> (새로 추가)</td></tr>
+        <tr><td><b>LSTM</b></td><td>단어를 앞에서부터 하나씩 읽으며 셀 상태에 앞 내용을 기억한다. 게이트(입력·망각·출력)가 무엇을 기억하고 잊을지 정한다. 마지막 상태로 피싱 여부를 판정한다.</td><td><b>분류 모델</b> (한 방향 LSTM)</td><td><span class="chip ok">구현됨</span> (임베딩만 바꿔 끼움)</td></tr>
+        <tr><td>KoBERT</td><td>사전학습 Transformer + 분류층. 임베딩이 모델 안에 내장되어 있다.</td><td>기존 방식 설명용 (실행하지 않음)</td><td><span class="chip ok">구현됨</span></td></tr>
+      </tbody></table></div>
+
+    <div class="scroll plain" style="margin-top:14px"><svg class="diagram" viewBox="0 0 900 190" role="img" aria-label="기존 KoBERT 흐름은 녹취록, 토큰화(앞 64), KoBERT, CLS, 분류층, 피싱/정상. 우리 모델은 녹취록, 형태소 분석(조사 제거), word2vec 임베딩, LSTM, 분류층, 피싱/정상.">
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker></defs>
+      <text class="t2" x="8" y="18">기존 KoBERT</text>
+      <rect class="bx" x="8" y="26" width="120" height="44" rx="8"/><text class="t1" x="68" y="53" text-anchor="middle">녹취록</text>
+      <rect class="bx" x="164" y="26" width="140" height="44" rx="8"/><text class="t1" x="234" y="53" text-anchor="middle">토큰화 (앞 64)</text>
+      <rect class="bx" x="340" y="26" width="120" height="44" rx="8"/><text class="t1" x="400" y="53" text-anchor="middle">KoBERT</text>
+      <rect class="bx" x="496" y="26" width="110" height="44" rx="8"/><text class="t1" x="551" y="53" text-anchor="middle">[CLS]</text>
+      <rect class="bx" x="642" y="26" width="110" height="44" rx="8"/><text class="t1" x="697" y="53" text-anchor="middle">분류층</text>
+      <rect class="bx" x="788" y="26" width="104" height="44" rx="8"/><text class="t1" x="840" y="53" text-anchor="middle">피싱/정상</text>
+      <path class="ln" d="M130 48 H162" marker-end="url(#a1)"/><path class="ln" d="M306 48 H338" marker-end="url(#a1)"/><path class="ln" d="M462 48 H494" marker-end="url(#a1)"/><path class="ln" d="M608 48 H640" marker-end="url(#a1)"/><path class="ln" d="M754 48 H786" marker-end="url(#a1)"/>
+      <text class="t2" x="8" y="118">우리 모델</text>
+      <rect class="bx" x="8" y="126" width="120" height="44" rx="8"/><text class="t1" x="68" y="153" text-anchor="middle">녹취록</text>
+      <rect class="bx" x="164" y="126" width="150" height="44" rx="8"/><text class="t1" x="239" y="147" text-anchor="middle">형태소 분석</text><text class="t2" x="239" y="162" text-anchor="middle">조사 제거, 앞 100</text>
+      <rect class="bx new" x="350" y="126" width="150" height="44" rx="8"/><text class="t1" x="425" y="153" text-anchor="middle">word2vec 임베딩</text>
+      <rect class="bx new" x="536" y="126" width="120" height="44" rx="8"/><text class="t1" x="596" y="153" text-anchor="middle">LSTM</text>
+      <rect class="bx" x="692" y="126" width="90" height="44" rx="8"/><text class="t1" x="737" y="153" text-anchor="middle">분류층</text>
+      <rect class="bx" x="808" y="126" width="84" height="44" rx="8"/><text class="t1" x="850" y="153" text-anchor="middle">피싱/정상</text>
+      <path class="ln" d="M130 148 H162" marker-end="url(#a1)"/><path class="ln" d="M316 148 H348" marker-end="url(#a1)"/><path class="ln" d="M502 148 H534" marker-end="url(#a1)"/><path class="ln" d="M658 148 H690" marker-end="url(#a1)"/><path class="ln" d="M784 148 H806" marker-end="url(#a1)"/>
+    </svg></div>
+  </section>
+
+  <section id="s4"><div class="sh"><span class="n">4</span><h2>왜 LSTM인가</h2></div>
+    <div class="three" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="card hl"><h3>① 통화는 순서가 있는 데이터</h3>보이스피싱은 <b>정해진 순서</b>로 진행된다. "검찰입니다 → 명의가 도용됐습니다 → 안전 계좌로 옮기세요." 같은 단어라도 어떤 흐름에서 나오느냐가 중요하다. LSTM은 앞 내용을 기억하면서 순서대로 읽기 때문에 이 흐름을 볼 수 있다.</div>
+      <div class="card hl"><h3>② 통화 중 실시간 판정</h3>한 방향 LSTM은 단어를 하나 읽을 때마다 "지금까지 들은 내용으로 본 피싱 확률"을 낼 수 있다. 통화가 끝나기 전에, <b>송금하기 전에</b> 경고할 수 있다는 뜻이다. 문장 전체를 한 번에 봐야 하는 KoBERT나 양방향 BiLSTM으로는 어렵다.</div>
+      <div class="card hl"><h3>③ 직접 만들고 설명할 수 있음</h3>임베딩(word2vec)과 분류기(LSTM)를 직접 조립하므로 각 부분이 무엇을 하는지 설명할 수 있다. KoBERT는 임베딩이 내장된 큰 블랙박스다. 수업 9~10주차 LSTM과 그대로 이어진다.</div>
+      <div class="card hl"><h3>④ 가볍다</h3>KoBERT(약 1억 개 파라미터)보다 훨씬 작아 노트북 CPU로도 학습·시연이 가능하다. 설치 문제도 거의 없다.</div>
+    </div>
+    <div class="card" style="margin-top:12px"><div class="k">실시간 판정 예시 (그림 설명용, 실제 값 아님)</div>
+      <div class="seq" aria-label="단어를 읽을 때마다 피싱 확률이 올라가는 예시">
+        <span>여보세요<b>0.10</b></span><span>서울<b>0.15</b></span><span>중앙 지검<b>0.42</b></span><span>명의<b>0.55</b></span><span>도용<b>0.71</b></span><span class="hot">안전 계좌<b>0.93 ⚠</b></span><span class="hot">이체<b>0.97 ⚠</b></span>
+      </div>
+      <div class="q" style="margin-top:6px">LSTM이 단어를 읽을 때마다 확률이 갱신되고, 기준을 넘는 순간 경고한다. 본 실험은 통화 단위 판정이고, 실시간 판정은 발전 방향이다.</div></div>
+    <div class="card" style="margin-top:12px"><div class="k">다른 선택지를 쓰지 않는 이유</div><ul>
+      <li><b>CNN</b>: 연속된 2~3단어 패턴은 잘 잡지만 통화 전체의 흐름(순서)은 보지 못한다. 저장소의 CNN-BiLSTM 혼합 모델은 구조가 복잡해 결과를 설명하기 어렵다.</li>
+      <li><b>BiLSTM</b>: 성능은 조금 나을 수 있지만 뒤에서부터도 읽어야 해서 통화 중 실시간 판정이 불가능하다.</li>
+      <li><b>FastText 등 사전학습 임베딩</b>: 사용하지 않는다. 임베딩을 우리 데이터로 직접 학습(word2vec)하는 것이 이 과제의 목표다.</li></ul></div>
+  </section>
+
+  <section id="s5"><div class="sh"><span class="n">5</span><h2>코드와 데이터를 열어 보고 찾은 것</h2></div>
+    <p class="q">아래 수치는 기존 노트북 데이터 KorCCViD v1.3(피싱 609 + 정상 609)을 직접 열어 계산한 값입니다.</p>
+    <div class="three" style="margin-bottom:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="card"><div class="k">"계좌"가 들어간 통화 비율 <span class="chip ok">직접 계산</span></div>
+        <div class="bars" style="margin-top:6px"><div class="br" style="grid-template-columns:4em minmax(0,1fr) 3.6em"><span>정상</span><span class="tr"><i style="width:0.75%"></i></span><span class="v">0.3%</span></div>
+        <div class="br" style="grid-template-columns:4em minmax(0,1fr) 3.6em"><span>피싱</span><span class="tr"><i class="b" style="width:100%"></i></span><span class="v">39.9%</span></div></div></div>
+      <div class="card"><div class="k">평균 길이(자) <span class="chip ok">직접 계산</span></div>
+        <div class="bars" style="margin-top:6px"><div class="br" style="grid-template-columns:4em minmax(0,1fr) 3.6em"><span>정상</span><span class="tr"><i style="width:13.4%"></i></span><span class="v">124</span></div>
+        <div class="br" style="grid-template-columns:4em minmax(0,1fr) 3.6em"><span>피싱</span><span class="tr"><i class="b" style="width:100%"></i></span><span class="v">923</span></div></div></div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>발견</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>정상 데이터가 실제 전화가 아니라 <b>잡담</b></td><td>국립국어원 일상대화 말뭉치 (영화·알바·학식 등)</td></tr>
+        <tr><td>정상에는 금융 단어가 거의 없음</td><td>"계좌" 정상 0.3% vs 피싱 39.9%</td></tr>
+        <tr><td>길이 차이가 큼</td><td>정상 평균 124자 vs 피싱 923자. 앞 64토큰만 보면 정상만 빈칸(패딩)이 생겨 <b>"빈칸 있으면 정상"</b>을 배울 수 있음</td></tr>
+        <tr><td>문장 부호 하나로도 맞힘</td><td>원본 v2에서 <code>~</code> 유무만으로 98.1% (v1.3에는 <code>~</code> 없음)</td></tr>
+        <tr><td>609개의 정체</td><td>정상이 609개였고, 피싱(원래 695개)을 정상 개수에 맞춰 줄여 1:1로 만든 것</td></tr>
+        <tr><td>같은 녹취가 두 번 들어 있음</td><td>피싱 원본 695개 중 3쌍이 완전히 같은 녹취 (서로 다른 녹취 692개). 학습·평가로 갈라지면 외워서 맞힘</td></tr>
+        <tr><td>저장소 스스로도 한계를 인정</td><td>새 버전 문서가 "출처와 라벨이 완벽히 연관"된 한계를 밝힘 (DATA.md §4). 새 버전도 금융 상담 통화는 일부러 뺐음</td></tr>
+        <tr><td><b>진짜 금융 상담을 사기로 판정</b></td><td>예비 실험(TF-IDF + 로지스틱 회귀)에서 금융 상담 10건 중 약 9건(<b>89.8%</b>)을 사기로 판정 <span class="chip ok">확인</span></td></tr>
+        <tr><td>임베딩 비교가 불완전</td><td>Augmented 노트북의 모든 임베딩이 <code>trainable=False</code>, 직접 학습한 임베딩 없음</td></tr>
+      </tbody></table></div>
+    <div class="oneline" style="margin-top:14px"><b class="l">결론</b>모델은 <b>"사기 수법"이 아니라 "금융 이야기냐 잡담이냐"</b>를 배우고 있다. 예비 실험이 이를 뒷받침한다.</div>
+  </section>
+
+  <section id="s6"><div class="sh"><span class="n">6</span><h2>바꿀 것 (두 가지)</h2></div>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>기존</th><th>바꾼 것</th></tr></thead>
+      <tbody>
+        <tr><td><b>① 데이터</b></td><td>정상 = 잡담만</td><td>잡담 + <b>진짜 금융 상담 통화</b> (AI Hub). 교수님 예시 "남자 감정 → 여자 감정 추가"와 같은 구조</td></tr>
+        <tr><td><b>② 임베딩·모델</b></td><td>KoBERT(내장 임베딩) 또는 학습하지 않는 고정 임베딩</td><td><b>직접 학습한 word2vec(CBOW)</b> 임베딩 + <b>LSTM</b></td></tr>
+      </tbody></table></div>
+    <p class="cap">NLP 흐름: 한국어 통화 텍스트 → 형태소 분석(조사 제거) → word2vec 임베딩 학습 → LSTM 분류.</p>
+    <div class="card" style="margin-top:14px"><h3>수업과의 연결 (강의계획서 기준)</h3><ul>
+      <li>3~6주차 word2vec(CBOW), 임베딩 계층 → 임베딩 직접 학습</li>
+      <li>9~10주차 LSTM → 분류 모델</li>
+      <li>"밑바닥부터 구현" 목표 → KoBERT 블랙박스 대신 임베딩과 LSTM을 직접 조립</li></ul></div>
+  </section>
+
+  <section id="s7"><div class="sh"><span class="n">7</span><h2>역할 분담 (2인 1조)</h2></div>
+    <div class="three" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="card hl"><h3>A</h3>word2vec 임베딩 학습, LSTM 학습, 시연 코드</div>
+      <div class="card hl"><h3>B</h3>데이터 분석(5번 표, 캡처), 전처리 결과 확인, 발표 자료</div>
+    </div>
+  </section>
+
+  <section id="s8"><div class="sh"><span class="n">8</span><h2>일정</h2></div>
+    <div class="tl">
+      <div class="s"><div class="when">~ 10/11 <span class="chip ok">완료</span></div>데이터 확보(AI Hub 금융 상담), 세 데이터 전처리(<code>dataset.csv</code>), 예비 실험</div>
+      <div class="s big"><div class="when">10/13</div><b>주제선정 발표</b><div class="q">1~6번 정리, 예비 실험 결과 포함</div></div>
+      <div class="s"><div class="when">발표 후</div>word2vec 학습 → LSTM 학습 → 결과 정리</div>
+      <div class="s big"><div class="when">최종 발표 (14주차)</div><b>구현사항 시연</b><div class="q">통화 문장 입력 → 피싱 확률 출력</div></div>
+      <div class="s"><div class="when">여유 있으면</div>발전 방향: 단어를 읽을 때마다 확률을 갱신하는 실시간 조기 탐지</div>
+    </div>
+  </section>
+
+  <section id="s9"><div class="sh"><span class="n">9</span><h2>위험과 대비</h2></div>
+    <div class="scroll"><table>
+      <thead><tr><th>위험</th><th>대비</th></tr></thead>
+      <tbody>
+        <tr><td><b>금융 상담 오탐 0.3%가 너무 잘 나온 숫자일 수 있음.</b> 피싱은 음성인식 녹취, 금융 상담은 사람이 정리한 대화라 <b>문체 차이</b>로 구분할 수 있음</td><td>전처리로 문장 부호·숫자·길이 차이를 없앴지만 완전하지 않음. 발표에서 한계로 명시</td></tr>
+        <tr><td>금융 상담은 <b>고객이 먼저 묻고</b>, 피싱은 <b>사기범이 먼저 말함</b>. "첫 문장이 질문이면 정상"을 배울 수 있음</td><td>완전히 없애기 어려움. 한계로 명시하고, 시간이 되면 첫 몇 문장을 빼고 평가</td></tr>
+        <tr><td>데이터가 작아(학습 약 1,200개) word2vec이 단어 뜻을 충분히 못 배울 수 있음</td><td>"대출", "검찰", "계좌"와 가까운 단어를 확인해 임베딩이 제대로 학습됐는지 점검</td></tr>
+        <tr><td>짧은 피싱 녹취 185개가 빠짐 (100형태소 미만)</td><td>필요하면 기준 길이를 64로 낮춰 다시 생성 (<code>prep.py</code>의 <code>MAX_TOKENS</code>)</td></tr>
+        <tr><td>데이터 이용 규칙</td><td>금감원·국립국어원·AI Hub 데이터는 <b>재배포 금지</b>. <code>dataset.csv</code>는 GitHub에 올리지 않고 <code>prep.py</code>만 공유. AI Hub는 각자 신청</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section id="s10"><div class="sh"><span class="n">10</span><h2>발표 준비 (10/13)</h2></div>
+    <div class="scroll"><table>
+      <thead><tr><th>필수 항목</th><th>들어간 곳</th></tr></thead>
+      <tbody>
+        <tr><td>① 훈련할 데이터셋</td><td>이 문서 2·5번</td></tr>
+        <tr><td>② 코드의 일부분</td><td>이 문서 3번 (기존 <code>trainable=False</code> vs 우리 word2vec + LSTM)</td></tr>
+        <tr><td>③ 모델 (원리 분석)</td><td>이 문서 3번 모델 원리 표, 4번 왜 LSTM인가</td></tr>
+        <tr><td>④ 추가할 기능</td><td>이 문서 6번</td></tr>
+        <tr><td>GitHub 주소 공유</td><td><a href="https://github.com/selfcontrol7/Korean_Voice_Phishing_Detection" target="_blank" rel="noopener">github.com/selfcontrol7/Korean_Voice_Phishing_Detection</a></td></tr>
+      </tbody></table></div>
+    <p class="cap">발표는 최대 7분이다. PPT 쪽 번호는 슬라이드를 새로 만든 뒤 맞춘다. 표지에 팀원 이름을 추가해야 한다.</p>
+  </section>
+
+  <footer>2026-10-11 수정본. 분류 모델을 LSTM 하나로, 임베딩을 직접 학습한 word2vec 하나로 정리했습니다. 5번 수치는 KorCCViD v1.3 직접 계산, 예비 실험 값은 <code>dataset.csv</code>로 돌린 TF-IDF + 로지스틱 회귀 결과입니다.</footer>
+</div>
+
+</body></html>
