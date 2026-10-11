@@ -142,6 +142,40 @@ h2{position:absolute;left:63px;top:102px;right:62px;height:96px;font-size:54px;f
 .pcard .row{height:44px;margin-bottom:8px;font-size:15.5px;justify-content:flex-start;gap:14px}
 .pcard .row .w{color:#9CCBFF;min-width:56px;font-weight:700}
 .end2 .repo-end{top:236px;height:62px}
+
+/* ---- v10 tight layout ---- */
+.zone{top:304px;height:352px}
+.zone.g3 .card{padding:20px 28px;display:flex;flex-direction:column;justify-content:center}
+.zone.g3 .card .k{font-size:18px}
+.zone.g3 .big{font-size:32px;margin-top:18px}
+.zone.g3 .d{font-size:19px;margin-top:18px}
+.ds{grid-template-columns:600px 1fr}
+.stats .stat{display:flex;flex-direction:column;justify-content:center;padding:16px 8px}
+.stat .num{font-size:60px;margin-top:14px}.stat .d{font-size:17px;margin-top:16px;white-space:nowrap}
+.rows{display:flex;flex-direction:column;gap:12px;padding:14px 16px}
+.rows .row{flex:1;height:auto;margin:0;font-size:19px}
+.rows .row .v{font-weight:700}
+.g2c .chart{padding:14px 40px 20px}.g2c .plot{height:232px;margin-bottom:44px}.g2c .ct{font-size:21px;margin-bottom:10px}.g2c .col b{font-size:26px}.g2c .col u{font-size:22px;bottom:-36px}
+.g2c .chart{display:flex;flex-direction:column;justify-content:center}
+.r5t{padding:14px 16px}.r5t .row{height:auto;font-size:18px}.r5t .row .v{font-size:21px}
+.g5{grid-template-columns:640px 1fr}
+.gcard{height:352px}
+.code.sm,.code{font-size:20px;line-height:1.62;padding:22px 26px}
+.model p{font-size:19px}.mname{font-size:32px}.mini{height:44px;margin:6px 0 20px}.mini i{width:36px;height:36px}.mini i.w{width:52px}.model .k{font-size:17px}.role{font-size:18px}
+.zone .model{display:block;padding:26px 24px}
+.why4{height:214px;gap:16px}
+.whyn{padding:18px 20px}.whyn .k{font-size:17px}.whyn h4{font-size:22px;margin:4px 0 10px}.whyn p{font-size:17px}
+.excl{top:232px;height:120px;padding:16px 26px}.excl .k{font-size:18px}
+.ex3{font-size:17px;margin-top:8px;gap:26px}
+.add .top{height:196px}
+.addc{padding:22px 32px}.addc h3{font-size:28px}.addc p{font-size:23px;line-height:1.9}.addc b{font-size:26px}.addc small{font-size:17px}
+.flow{top:212px;height:140px;padding:0 26px}
+.fb{height:104px;font-size:19px;flex-direction:column;gap:4px}.fb small{font-size:14px}
+.end2{height:352px}.end2 .pn{height:268px}
+.pcard{display:flex;flex-direction:column;padding:16px 22px}.pcard .pt{font-size:22px;margin-bottom:10px}
+.pcard .row{flex:1;height:auto;margin-bottom:10px;font-size:18px}.pcard .row:last-child{margin-bottom:0}.pcard .row .w{min-width:64px}
+.end2 .repo-end{top:284px;height:68px}
+.zone.ds .rows .row{margin:0}
 body{display:flex;flex-direction:column;height:100vh}
 #main{flex:1;min-height:0;display:flex}
 #view{flex:1;min-width:0;position:relative;overflow:hidden;background:#0a1319}
@@ -254,15 +288,15 @@ body{display:flex;flex-direction:column;height:100vh}
   <h2>기존 모델도 사기라고 한다</h2><div class="subtitle">정확도 100%인데, 잡담이 아니면 전부 피싱으로 판정한다</div>
   
 <div class="zone g5">
-  <div class="card panel gcard"><svg class="tg" viewBox="0 0 640 298" role="img" aria-label="KoBERT 재현 학습 그래프: 학습 손실 0.79에서 0.0008로 감소, 검증 정확도는 7에폭부터 100%">
-<text x="62" y="26" class="gt">학습 손실 (로그 스케일)</text><text x="384" y="26" class="gt">에폭별 검증 정확도</text>
-<line x1="62" x2="294" y1="50.0" y2="50.0" stroke="#444"/><text x="54" y="55.0" text-anchor="end">1</text><line x1="62" x2="294" y1="138.0" y2="138.0" stroke="#444"/><text x="54" y="143.0" text-anchor="end">0.01</text><line x1="62" x2="294" y1="226.0" y2="226.0" stroke="#444"/><text x="54" y="231.0" text-anchor="end">0.0001</text><polyline points="62.7,54.6 66.5,56.5 70.2,57.0 74.0,58.7 77.7,63.0 81.5,70.4 85.2,86.2 85.9,101.4 89.7,93.5 93.4,97.1 97.2,120.3 100.9,141.6 104.7,93.0 108.4,76.1 109.1,65.7 112.9,105.8 116.6,129.3 120.4,99.5 124.1,100.6 127.9,112.8 131.6,146.5 132.3,156.0 136.1,134.8 139.8,110.3 143.6,158.6 147.3,114.3 151.1,130.1 154.8,168.8 155.5,163.7 159.3,171.9 163.0,177.0 166.8,110.0 170.5,178.5 174.3,177.0 178.0,175.6 178.7,175.6 182.5,177.0 186.2,178.5 190.0,178.5 193.7,126.7 197.5,180.2 201.2,182.0 201.9,180.2 205.7,178.5 209.4,107.9 213.2,184.0 216.9,130.5 220.7,180.2 224.4,180.2 225.1,182.0 228.9,182.0 232.6,182.0 236.4,182.0 240.1,184.0 243.9,184.0 247.6,184.0 248.3,186.3 252.1,186.3 255.8,186.3 259.6,186.3 263.3,186.3 267.1,186.3 270.8,184.0 271.5,186.3 275.3,186.3 279.0,186.3 282.8,186.3 286.5,186.3 290.3,186.3 294.0,186.3" fill="none" stroke="#0381FF" stroke-width="3" stroke-linejoin="round"/><text x="62.0" y="248" text-anchor="middle">0</text><text x="136.8" y="248" text-anchor="middle">100</text><text x="211.7" y="248" text-anchor="middle">200</text><text x="286.5" y="248" text-anchor="middle">300</text>
-<text x="178" y="278" text-anchor="middle" class="ax">학습 반복 횟수</text>
-<text x="68" y="44" class="ga">시작 0.79</text><text x="294" y="176.3" text-anchor="end" class="ga">끝 0.0008</text>
-<line x1="384" x2="616" y1="50.0" y2="50.0" stroke="#444"/><text x="376" y="55.0" text-anchor="end">100%</text><line x1="384" x2="616" y1="138.0" y2="138.0" stroke="#444"/><text x="376" y="143.0" text-anchor="end">95%</text><line x1="384" x2="616" y1="226.0" y2="226.0" stroke="#444"/><text x="376" y="231.0" text-anchor="end">90%</text><polyline points="384.0,86.1 409.8,216.0 435.6,57.2 461.3,86.1 487.1,50.0 512.9,86.1 538.7,50.0 564.4,50.0 590.2,50.0 616.0,50.0" fill="none" stroke="#0381FF" stroke-width="3"/><circle cx="384.0" cy="86.1" r="4.5" fill="#fff"/><circle cx="409.8" cy="216.0" r="4.5" fill="#fff"/><circle cx="435.6" cy="57.2" r="4.5" fill="#fff"/><circle cx="461.3" cy="86.1" r="4.5" fill="#fff"/><circle cx="487.1" cy="50.0" r="4.5" fill="#fff"/><circle cx="512.9" cy="86.1" r="4.5" fill="#fff"/><circle cx="538.7" cy="50.0" r="4.5" fill="#fff"/><circle cx="564.4" cy="50.0" r="4.5" fill="#fff"/><circle cx="590.2" cy="50.0" r="4.5" fill="#fff"/><circle cx="616.0" cy="50.0" r="4.5" fill="#fff"/><text x="384.0" y="248" text-anchor="middle">1</text><text x="435.6" y="248" text-anchor="middle">3</text><text x="487.1" y="248" text-anchor="middle">5</text><text x="538.7" y="248" text-anchor="middle">7</text><text x="590.2" y="248" text-anchor="middle">9</text><text x="616.0" y="248" text-anchor="middle">10</text>
-<text x="500" y="278" text-anchor="middle" class="ax">에폭</text>
-<text x="419.8" y="221.0" class="ga">2에폭 90.6%</text>
-<text x="579.9" y="102.0" text-anchor="middle" class="ga">7에폭부터 100%</text></svg></div>
+  <div class="card panel gcard"><svg class="tg" viewBox="0 0 640 350" role="img" aria-label="KoBERT 재현 학습 그래프: 학습 손실 0.79에서 0.0008로 감소, 검증 정확도는 7에폭부터 100%">
+<text x="62" y="28" class="gt">학습 손실 (로그 스케일)</text><text x="384" y="28" class="gt">에폭별 검증 정확도</text>
+<line x1="62" x2="294" y1="56.0" y2="56.0" stroke="#444"/><text x="54" y="61.0" text-anchor="end">1</text><line x1="62" x2="294" y1="163.0" y2="163.0" stroke="#444"/><text x="54" y="168.0" text-anchor="end">0.01</text><line x1="62" x2="294" y1="270.0" y2="270.0" stroke="#444"/><text x="54" y="275.0" text-anchor="end">0.0001</text><polyline points="62.7,61.6 66.5,63.9 70.2,64.5 74.0,66.5 77.7,71.8 81.5,80.8 85.2,100.0 85.9,118.5 89.7,108.9 93.4,113.3 97.2,141.4 100.9,167.3 104.7,108.3 108.4,87.7 109.1,75.1 112.9,123.9 116.6,152.4 120.4,116.2 124.1,117.5 127.9,132.4 131.6,173.4 132.3,184.9 136.1,159.2 139.8,129.3 143.6,188.1 147.3,134.2 151.1,153.4 154.8,200.4 155.5,194.3 159.3,204.2 163.0,210.4 166.8,128.9 170.5,212.3 174.3,210.4 178.0,208.7 178.7,208.7 182.5,210.4 186.2,212.3 190.0,212.3 193.7,149.2 197.5,214.3 201.2,216.5 201.9,214.3 205.7,212.3 209.4,126.4 213.2,218.9 216.9,153.9 220.7,214.3 224.4,214.3 225.1,216.5 228.9,216.5 232.6,216.5 236.4,216.5 240.1,218.9 243.9,218.9 247.6,218.9 248.3,221.7 252.1,221.7 255.8,221.7 259.6,221.7 263.3,221.7 267.1,221.7 270.8,218.9 271.5,221.7 275.3,221.7 279.0,221.7 282.8,221.7 286.5,221.7 290.3,221.7 294.0,221.7" fill="none" stroke="#0381FF" stroke-width="3" stroke-linejoin="round"/><text x="62.0" y="296" text-anchor="middle">0</text><text x="136.8" y="296" text-anchor="middle">100</text><text x="211.7" y="296" text-anchor="middle">200</text><text x="286.5" y="296" text-anchor="middle">300</text>
+<text x="178" y="332" text-anchor="middle" class="ax">학습 반복 횟수</text>
+<text x="68" y="48" class="ga">시작 0.79</text><text x="294" y="211.7" text-anchor="end" class="ga">끝 0.0008</text>
+<line x1="384" x2="616" y1="56.0" y2="56.0" stroke="#444"/><text x="376" y="61.0" text-anchor="end">100%</text><line x1="384" x2="616" y1="163.0" y2="163.0" stroke="#444"/><text x="376" y="168.0" text-anchor="end">95%</text><line x1="384" x2="616" y1="270.0" y2="270.0" stroke="#444"/><text x="376" y="275.0" text-anchor="end">90%</text><polyline points="384.0,99.9 409.8,257.8 435.6,64.8 461.3,99.9 487.1,56.0 512.9,99.9 538.7,56.0 564.4,56.0 590.2,56.0 616.0,56.0" fill="none" stroke="#0381FF" stroke-width="3"/><circle cx="384.0" cy="99.9" r="4.5" fill="#fff"/><circle cx="409.8" cy="257.8" r="4.5" fill="#fff"/><circle cx="435.6" cy="64.8" r="4.5" fill="#fff"/><circle cx="461.3" cy="99.9" r="4.5" fill="#fff"/><circle cx="487.1" cy="56.0" r="4.5" fill="#fff"/><circle cx="512.9" cy="99.9" r="4.5" fill="#fff"/><circle cx="538.7" cy="56.0" r="4.5" fill="#fff"/><circle cx="564.4" cy="56.0" r="4.5" fill="#fff"/><circle cx="590.2" cy="56.0" r="4.5" fill="#fff"/><circle cx="616.0" cy="56.0" r="4.5" fill="#fff"/><text x="384.0" y="296" text-anchor="middle">1</text><text x="435.6" y="296" text-anchor="middle">3</text><text x="487.1" y="296" text-anchor="middle">5</text><text x="538.7" y="296" text-anchor="middle">7</text><text x="590.2" y="296" text-anchor="middle">9</text><text x="616.0" y="296" text-anchor="middle">10</text>
+<text x="500" y="332" text-anchor="middle" class="ax">에폭</text>
+<text x="419.8" y="262.8" class="ga">2에폭 90.6%</text>
+<text x="579.9" y="114.0" text-anchor="middle" class="ga">7에폭부터 100%</text></svg></div>
   <div class="card panel rows r5t">
     <div class="row "><span>일상 잡담 (수원역에서 보자 7시…)</span><span class="v">0.0012 (정상)</span></div>
     <div class="row blue"><span>신한카드 고객센터 · 카드 분실 안내</span><span class="v">0.9995</span></div>
