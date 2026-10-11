@@ -164,6 +164,9 @@ model.add(Dense(1, activation='sigmoid'))</pre>
 <p><b>학습 결과 · 에폭별 검증</b></p>
 <div class="scroll"><table><thead><tr><th>에폭</th><th>검증 정확도</th><th>F1</th></tr></thead><tbody><tr><td>1</td><td>0.9795</td><td>0.9808</td></tr><tr><td>2</td><td>0.9057</td><td>0.9204</td></tr><tr><td>3</td><td>0.9959</td><td>0.9962</td></tr><tr><td>4</td><td>0.9795</td><td>0.9808</td></tr><tr><td>5</td><td>1.0000</td><td>1.0000</td></tr><tr><td>6</td><td>0.9795</td><td>0.9808</td></tr><tr><td>7~10</td><td><b>1.0000</b></td><td><b>1.0000</b></td></tr></tbody></table></div>
 <p>최종 검증 정확도 100% → 기존 프로젝트의 "99% 이상"이 그대로 재현된다.</p>
+<p><b>학습 그래프</b> (PPT 5쪽에 넣을 그림 · <code>train_log.txt</code>로 그림 · <code>plot_train_log.py</code>)</p>
+<p class="q">(그림) 기존 KoBERT 재현 학습 그래프: 학습 손실 0.79에서 0.0008로 감소, 검증 정확도 7에폭부터 계속 100%</p>
+<div class="scroll"><table><thead><tr><th>파일 (<code>vishing_project</code> 폴더)</th><th>내용</th></tr></thead><tbody><tr><td><code>train_summary.png</code></td><td>손실 + 정확도 두 그래프를 나란히 (슬라이드 한 장용)</td></tr><tr><td><code>loss_curve.png</code></td><td>학습 손실: 0.79 → 0.0008 (가로: 반복 0~310, 세로: 로그 스케일, 5반복 평균)</td></tr><tr><td><code>val_accuracy.png</code></td><td>에폭별 검증 정확도: 2에폭 90.6%, 7에폭부터 계속 100%</td></tr></tbody></table></div>
 <p>단, 검증 데이터도 학습 데이터와 같은 출처(금감원 녹취 + 국립국어원 잡담)라서, 100%는 <b>"잡담과 사기 녹취를 구분하는 능력"</b>일 뿐 실제 전화에서의 성능이 아니다. 아래 결과처럼 정확도 100%인 모델이 진짜 고객센터 안내를 전부 사기로 판정할 수 있는 이유다.</p>
 <p><b>그런데 · 직접 문장을 넣어 보면</b> (저장된 모델 <code>kobert_baseline.pt</code>로 판정)</p>
 <p>① 잡담 vs 고객센터 · 비슷한 길이의 일상 대화와 고객센터 안내</p>
@@ -273,7 +276,7 @@ model.add(Dense(1, activation='sigmoid'))</pre>
   </section>
 
   <section id="s8"><div class="sh"><span class="n">8</span><h2>일정</h2></div>
-<div class="scroll"><table><thead><tr><th>시점</th><th>할 일</th></tr></thead><tbody><tr><td>~ 10/11 ✅ 완료</td><td>데이터 확보(AI Hub 금융 상담), 세 데이터 전처리(<code>dataset.csv</code>, 앞 64형태소), 예비 실험, <b>기존 KoBERT 재현</b></td></tr><tr><td><b>10/13 주제선정 발표</b></td><td>1~6번 정리, 예비 실험 결과 포함</td></tr><tr><td>발표 후</td><td>word2vec 학습 → LSTM 학습 → 결과 정리</td></tr><tr><td><b>최종 발표 (14주차)</b></td><td>구현사항 시연: 통화 문장 입력 → 피싱 확률 출력</td></tr><tr><td>여유 있으면</td><td>발전 방향: 단어를 읽을 때마다 확률을 갱신하는 실시간 조기 탐지</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>시점</th><th>할 일</th></tr></thead><tbody><tr><td>~ 10/11 ✅ 완료</td><td>데이터 확보(AI Hub 금융 상담), 세 데이터 전처리(<code>dataset.csv</code>, 앞 64형태소), 예비 실험, <b>기존 KoBERT 재현</b></td></tr><tr><td><b>10/13 주제선정 발표</b></td><td>1~6번 정리, 기존 모델 재현 결과(학습 그래프) 포함</td></tr><tr><td>발표 후</td><td>word2vec 학습 → LSTM 학습 → 결과 정리</td></tr><tr><td><b>최종 발표 (14주차)</b></td><td>구현사항 시연: 통화 문장 입력 → 피싱 확률 출력</td></tr><tr><td>여유 있으면</td><td>발전 방향: 단어를 읽을 때마다 확률을 갱신하는 실시간 조기 탐지</td></tr></tbody></table></div>
   </section>
 
   <section id="s9"><div class="sh"><span class="n">9</span><h2>위험과 대비</h2></div>
@@ -281,8 +284,10 @@ model.add(Dense(1, activation='sigmoid'))</pre>
   </section>
 
   <section id="s10"><div class="sh"><span class="n">10</span><h2>발표 준비 (10/13)</h2></div>
-<div class="scroll"><table><thead><tr><th>필수 항목</th><th>들어간 곳</th></tr></thead><tbody><tr><td>① 훈련할 데이터셋</td><td>이 문서 2·5번</td></tr><tr><td>② 코드의 일부분</td><td>이 문서 3번 (기존 <code>trainable=False</code> vs 우리 word2vec + LSTM)</td></tr><tr><td>③ 모델 (원리 분석)</td><td>이 문서 3번 모델 원리 표, 4번 왜 LSTM인가</td></tr><tr><td>④ 추가할 기능</td><td>이 문서 6번</td></tr><tr><td>GitHub 주소 공유</td><td><a href="https://github.com/selfcontrol7/Korean_Voice_Phishing_Detection" target="_blank" rel="noopener">github.com/selfcontrol7/Korean_Voice_Phishing_Detection</a></td></tr></tbody></table></div>
-<p>발표는 최대 7분이다. PPT 쪽 번호는 슬라이드를 새로 만든 뒤 맞춘다. 표지에 팀원 이름을 추가해야 한다.</p>
+<p><b>PPT 구성 (10쪽)</b> · 기존 4쪽 "전처리" 슬라이드를 빼고, 그 자리에 기존 모델 재현 슬라이드를 넣는다.</p>
+<div class="scroll"><table><thead><tr><th>쪽</th><th>슬라이드</th><th>필수 항목</th><th>이 문서</th></tr></thead><tbody><tr><td>1</td><td>표지 · 진짜 은행 전화도 사기라고 할까?</td><td></td><td></td></tr><tr><td>2</td><td>문제 정의</td><td></td><td>1번</td></tr><tr><td>3</td><td>훈련할 데이터셋</td><td>① 데이터셋</td><td>2번</td></tr><tr><td>4</td><td>데이터 단서 · "계좌" 비율, 평균 길이</td><td>① 데이터셋</td><td>5번</td></tr><tr><td><b>5</b></td><td><b>기존 모델 재현 (새로 추가)</b> · 학습 그래프 <code>train_summary.png</code> + "잡담 0.0012 vs 고객센터 안내 0.9995"</td><td></td><td>5번 KoBERT 재현</td></tr><tr><td>6</td><td>참고 코드와 GitHub</td><td>② 코드 일부</td><td>3번</td></tr><tr><td>7</td><td>모델 원리 분석</td><td>③ 모델</td><td>3번</td></tr><tr><td>8</td><td>왜 LSTM인가</td><td>③ 모델</td><td>4번</td></tr><tr><td>9</td><td>추가할 기능 두 가지</td><td>④ 추가할 기능</td><td>6번</td></tr><tr><td>10</td><td>한계와 일정</td><td></td><td>8·9번</td></tr><tr><td><del>(기존 4쪽)</del></td><td><del>전처리: 세 데이터에 똑같이</del> → <b>삭제</b></td><td></td><td>2번 (질문 대비용으로 이 문서에만 남김)</td></tr></tbody></table></div>
+<ul><li>전처리 내용은 슬라이드에서 빠지므로, "형식·길이를 어떻게 맞췄냐"는 질문이 나오면 이 문서 2번(전처리 5단계, 앞 64형태소)으로 답한다.</li><li>GitHub 주소: <a href="https://github.com/selfcontrol7/Korean_Voice_Phishing_Detection" target="_blank" rel="noopener">github.com/selfcontrol7/Korean_Voice_Phishing_Detection</a> (6쪽, 10쪽)</li></ul>
+<p>발표는 최대 7분이다. 표지에 팀원 이름을 추가해야 한다.</p>
   </section>
 
   <footer>2026-10-11 수정본. 분류 모델을 LSTM 하나로, 임베딩을 직접 학습한 word2vec 하나로 정리했고, 입력 길이를 기존 KoBERT와 같은 64형태소로 맞췄습니다. 5번 수치는 KorCCViD v1.3 직접 계산, KoBERT 재현은 <code>kobert_baseline.py</code>, 예비 실험 값은 <code>dataset.csv</code>로 돌린 TF-IDF + 로지스틱 회귀 결과입니다.</footer>
@@ -449,6 +454,16 @@ LSTM이 단어를 읽을 때마다 확률이 갱신되고, 기준을 넘는 순�
 | 7~10 | **1.0000** | **1.0000** |
 
 최종 검증 정확도 100% → 기존 프로젝트의 "99% 이상"이 그대로 재현된다.
+
+**학습 그래프** (PPT 5쪽에 넣을 그림 · `train_log.txt`로 그림 · `plot_train_log.py`)
+
+![기존 KoBERT 재현 학습 그래프: 학습 손실 0.79에서 0.0008로 감소, 검증 정확도 7에폭부터 계속 100%](<022.민원(콜센터) 질의-응답 데이터/vishing_project/train_summary.png>)
+
+| 파일 (`vishing_project` 폴더) | 내용 |
+|---|---|
+| `train_summary.png` | 손실 + 정확도 두 그래프를 나란히 (슬라이드 한 장용) |
+| `loss_curve.png` | 학습 손실: 0.79 → 0.0008 (가로: 반복 0~310, 세로: 로그 스케일, 5반복 평균) |
+| `val_accuracy.png` | 에폭별 검증 정확도: 2에폭 90.6%, 7에폭부터 계속 100% |
 
 단, 검증 데이터도 학습 데이터와 같은 출처(금감원 녹취 + 국립국어원 잡담)라서, 100%는 **"잡담과 사기 녹취를 구분하는 능력"**일 뿐 실제 전화에서의 성능이 아니다. 아래 결과처럼 정확도 100%인 모델이 진짜 고객센터 안내를 전부 사기로 판정할 수 있는 이유다.
 
@@ -619,7 +634,7 @@ NLP 흐름: 한국어 통화 텍스트 → 형태소 분석(조사 제거, 앞 6
 | 시점 | 할 일 |
 |---|---|
 | ~ 10/11 ✅ 완료 | 데이터 확보(AI Hub 금융 상담), 세 데이터 전처리(`dataset.csv`, 앞 64형태소), 예비 실험, **기존 KoBERT 재현** |
-| **10/13 주제선정 발표** | 1~6번 정리, 예비 실험 결과 포함 |
+| **10/13 주제선정 발표** | 1~6번 정리, 기존 모델 재현 결과(학습 그래프) 포함 |
 | 발표 후 | word2vec 학습 → LSTM 학습 → 결과 정리 |
 | **최종 발표 (14주차)** | 구현사항 시연: 통화 문장 입력 → 피싱 확률 출력 |
 | 여유 있으면 | 발전 방향: 단어를 읽을 때마다 확률을 갱신하는 실시간 조기 탐지 |
@@ -636,15 +651,26 @@ NLP 흐름: 한국어 통화 텍스트 → 형태소 분석(조사 제거, 앞 6
 
 ## 10. 발표 준비 (10/13)
 
-| 필수 항목 | 들어간 곳 |
-|---|---|
-| ① 훈련할 데이터셋 | 이 문서 2·5번 |
-| ② 코드의 일부분 | 이 문서 3번 (기존 `trainable=False` vs 우리 word2vec + LSTM) |
-| ③ 모델 (원리 분석) | 이 문서 3번 모델 원리 표, 4번 왜 LSTM인가 |
-| ④ 추가할 기능 | 이 문서 6번 |
-| GitHub 주소 공유 | [github.com/selfcontrol7/Korean_Voice_Phishing_Detection](https://github.com/selfcontrol7/Korean_Voice_Phishing_Detection) |
+**PPT 구성 (10쪽)** · 기존 4쪽 "전처리" 슬라이드를 빼고, 그 자리에 기존 모델 재현 슬라이드를 넣는다.
 
-발표는 최대 7분이다. PPT 쪽 번호는 슬라이드를 새로 만든 뒤 맞춘다. 표지에 팀원 이름을 추가해야 한다.
+| 쪽 | 슬라이드 | 필수 항목 | 이 문서 |
+|---|---|---|---|
+| 1 | 표지 · 진짜 은행 전화도 사기라고 할까? | | |
+| 2 | 문제 정의 | | 1번 |
+| 3 | 훈련할 데이터셋 | ① 데이터셋 | 2번 |
+| 4 | 데이터 단서 · "계좌" 비율, 평균 길이 | ① 데이터셋 | 5번 |
+| **5** | **기존 모델 재현 (새로 추가)** · 학습 그래프 `train_summary.png` + "잡담 0.0012 vs 고객센터 안내 0.9995" | | 5번 KoBERT 재현 |
+| 6 | 참고 코드와 GitHub | ② 코드 일부 | 3번 |
+| 7 | 모델 원리 분석 | ③ 모델 | 3번 |
+| 8 | 왜 LSTM인가 | ③ 모델 | 4번 |
+| 9 | 추가할 기능 두 가지 | ④ 추가할 기능 | 6번 |
+| 10 | 한계와 일정 | | 8·9번 |
+| ~~(기존 4쪽)~~ | ~~전처리: 세 데이터에 똑같이~~ → **삭제** | | 2번 (질문 대비용으로 이 문서에만 남김) |
+
+- 전처리 내용은 슬라이드에서 빠지므로, "형식·길이를 어떻게 맞췄냐"는 질문이 나오면 이 문서 2번(전처리 5단계, 앞 64형태소)으로 답한다.
+- GitHub 주소: [github.com/selfcontrol7/Korean_Voice_Phishing_Detection](https://github.com/selfcontrol7/Korean_Voice_Phishing_Detection) (6쪽, 10쪽)
+
+발표는 최대 7분이다. 표지에 팀원 이름을 추가해야 한다.
 
 ---
 

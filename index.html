@@ -115,6 +115,12 @@ h2{position:absolute;left:63px;top:102px;right:62px;height:96px;font-size:54px;f
 
 .stat.pre{padding:22px 22px 0}.stat.pre .num{font-size:72px;margin-top:20px}.stat.pre .d{font-size:18px;margin-top:20px}
 .g3r{display:grid;grid-template-columns:1fr 1.15fr 1.3fr;gap:16px}.stat.pre2{padding:22px 20px 0}.stat.pre2 .num{font-size:64px;margin-top:14px}.stat.pre2 .d{font-size:16px;margin-top:16px;line-height:1.55}
+.g5{display:grid;grid-template-columns:588px 1fr;gap:16px}
+.gcard{padding:12px 14px 6px}.tg{width:100%;height:auto;display:block}.tg text{fill:#A6A6A6;font-size:11.5px;font-family:var(--font)}.tg .gt{fill:#fff;font-size:14px}.tg .ga{fill:#fff;font-size:12px}
+.gcap{font-size:13px;color:var(--soft);text-align:center;margin-top:6px}
+.r5{display:grid;grid-template-rows:164px 1fr;gap:14px;height:298px}.r5 .two{gap:14px}
+.stat.pre3{padding:16px 12px 0}.stat.pre3 .num{font-size:44px;margin-top:8px}.stat.pre3 .d{font-size:16px;margin-top:10px}
+.mini2{padding:10px 16px}.mini2 .row{height:38px;margin-bottom:8px;font-size:15.5px}.mini2{overflow:hidden}.mini2 .row:last-child{margin-bottom:0}
 .g3c{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 .g3c .chart{padding:10px 18px}.g3c .plot{height:190px}.g3c .ct{font-size:17px}.g3c .col b{font-size:21px}
 .rows.tight2{padding:12px 18px}.rows.tight2 .row{height:44px;margin-bottom:8px;font-size:16px}
@@ -222,45 +228,53 @@ body{display:flex;flex-direction:column;height:100vh}
     <div class="row "><span>평가용 금융 상담</span><span class="v">검증 폴더에서만</span></div>
   </div>
 </div>
-<div class="source">피싱·잡담: 금융감독원 공개 음성·일상 대화 (KorCCVi_v2.csv) · 금융 상담: AI Hub 민원(콜센터) 질의응답 금융보험 · 같은 데이터, 같은 분할로 학습·평가</div>
+<div class="source">피싱·잡담: 금융감독원 공개 음성·일상 대화 (KorCCVi_v2.csv) · 금융 상담: AI Hub 민원(콜센터) 질의응답 금융보험 · 세 데이터 같은 전처리(한글만·조사 제거·앞 64형태소)·같은 분할</div>
 </section>
-<section class="slide " data-title="전처리">
-  <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">전처리</span><span class="r">04</span></div>
-  <h2>전처리: 세 데이터에 똑같이</h2><div class="subtitle">형식이 다르면 모델이 내용 대신 형식으로 맞힌다</div>
+<section class="slide " data-title="데이터 단서">
+  <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">데이터 단서</span><span class="r">04</span></div>
+  <h2>모델은 ‘금융 단어’를 배운다</h2><span class="tag">필수 ① 데이터셋</span><div class="subtitle">정상 통화에는 금융 단어가 거의 없고 길이도 훨씬 짧다</div>
   
-<div class="zone g2">
-  <div class="card mid panel rows tight2">
-    <div class="row "><span>① 대화를 한 줄로 이어 붙이기</span></div>
-    <div class="row "><span>② 한글과 공백만 남기기</span></div>
-    <div class="row blue"><span>③ 형태소 분석 후 조사 제거 (Kiwi)</span></div>
-    <div class="row "><span>④ 중복 제거</span></div>
-    <div class="row "><span>⑤ 앞 64개 형태소로 길이 맞추기</span></div>
-  </div>
-  <div class="card dark panel why">
-    <div class="k">왜 이렇게 했나</div>
-    <ul>
-      <li><b>형식 차이 제거</b> · 기존 원본은 물결표(~) 유무만으로 98.1%가 맞음</li>
-      <li><b>길이 차이 제거</b> · 원래 길이: 잡담 약 2,100 / 피싱 약 590 / 금융 약 180 형태소 → 모두 64개 (기존 KoBERT와 같은 길이, 짧은 피싱 92개만 제외)</li>
-      <li><b>다시 처리</b> · 기존 데이터의 전처리 코드가 저장소에 없어 원본에서 prep.py로 재처리</li>
-    </ul>
-  </div>
+<div class="zone g3c">
+  <div class="card panel chart"><div class="ct">‘계좌’가 들어간 통화 비율 (%)</div>
+  <div class="plot">
+    <div class="col"><b>0.3</b><i style="height:3px;background:#787878"></i><u>정상</u></div>
+    <div class="col"><b>39.9</b><i style="height:130px;background:#0381FF"></i><u>피싱</u></div>
+  </div></div>
+  <div class="card panel chart"><div class="ct">통화 평균 길이 (글자)</div>
+  <div class="plot">
+    <div class="col"><b>124</b><i style="height:17px;background:#787878"></i><u>정상</u></div>
+    <div class="col"><b>923</b><i style="height:130px;background:#0381FF"></i><u>피싱</u></div>
+  </div></div>
+  <div class="card mid center stat pre2"><div class="k">609개의 정체</div><div class="num" style="font-size:44px">695 → 609</div><div class="d">정상이 609개라서<br>피싱(원래 695개)을 줄여 1:1로 맞춘 것</div></div>
 </div>
+<div class="source">KorCCViD v1.3 (피싱 609 + 정상 609) 직접 계산 · 피싱 원본 695개 중 서로 다른 녹취는 692개</div>
 </section>
 <section class="slide " data-title="기존 모델 재현">
   <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">기존 모델 재현</span><span class="r">05</span></div>
-  <h2>기존 모델도 사기라고 한다</h2><div class="subtitle">잡담 주제면 정상, 그 밖의 말은 전부 피싱으로 판정한다</div>
+  <h2>기존 모델도 사기라고 한다</h2><div class="subtitle">정확도 100%인데, 잡담이 아니면 전부 피싱으로 판정한다</div>
   
-<div class="zone g3r">
-  <div class="card mid center stat pre2"><div class="k">KoBERT 재현 · 검증 정확도</div><div class="num">100%</div><div class="d">학습 974 / 검증 244<br>원본과 같은 데이터·설정</div></div>
-  <div class="card blue center stat pre2"><div class="k">고객센터 안내 문장 6개 → 피싱 확률</div><div class="num">0.9995</div><div class="d">카드 분실·결제·적금·보험금·대출·본인 확인<br>6개 모두 사기로 판정</div></div>
-  <div class="card panel rows tight2">
-    <div class="k" style="margin:0 4px 8px">직접 넣어 본 문장 · 피싱 확률</div>
-    <div class="row "><span>비슷한 길이의 잡담</span><span class="v">0.0012 (정상)</span></div>
-    <div class="row "><span>‘안녕’ 한마디</span><span class="v">0.9961 (사기)</span></div>
-    <div class="row blue"><span>예비 실험 (TF-IDF)</span><span class="v">금융 상담 92.2% 사기</span></div>
+<div class="zone g5">
+  <div class="card panel gcard"><svg class="tg" viewBox="0 0 560 196" role="img" aria-label="KoBERT 재현 학습 그래프: 학습 손실 0.79에서 0.0008로 감소, 검증 정확도는 7에폭부터 100%">
+<text x="44" y="18" class="gt">학습 손실 (로그 스케일)</text><text x="332" y="18" class="gt">에폭별 검증 정확도</text>
+<line x1="44" x2="270" y1="34.0" y2="34.0" stroke="#3a3a3a"/><text x="38" y="38.0" text-anchor="end">1</text><line x1="44" x2="270" y1="94.0" y2="94.0" stroke="#3a3a3a"/><text x="38" y="98.0" text-anchor="end">0.01</text><line x1="44" x2="270" y1="154.0" y2="154.0" stroke="#3a3a3a"/><text x="38" y="158.0" text-anchor="end">0.0001</text><polyline points="44.7,37.1 48.4,38.4 52.0,38.8 55.7,39.9 59.3,42.8 63.0,47.9 66.6,58.7 67.3,69.1 71.0,63.6 74.6,66.1 78.3,81.9 81.9,96.4 85.6,63.4 89.2,51.8 89.9,44.7 93.6,72.1 97.2,88.0 100.9,67.8 104.5,68.5 108.2,76.8 111.8,99.8 112.5,106.3 116.2,91.8 119.8,75.1 123.5,108.1 127.1,77.8 130.8,88.6 134.4,115.0 135.1,111.6 138.8,117.1 142.4,120.6 146.1,74.9 149.7,121.6 153.4,120.6 157.0,119.6 157.7,119.6 161.4,120.6 165.0,121.6 168.7,121.6 172.3,86.3 176.0,122.8 179.6,124.0 180.3,122.8 184.0,121.6 187.6,73.5 191.3,125.4 194.9,88.9 198.6,122.8 202.2,122.8 202.9,124.0 206.6,124.0 210.2,124.0 213.9,124.0 217.5,125.4 221.2,125.4 224.8,125.4 225.5,126.9 229.2,126.9 232.8,126.9 236.5,126.9 240.1,126.9 243.8,126.9 247.4,125.4 248.1,126.9 251.8,126.9 255.4,126.9 259.1,126.9 262.7,126.9 266.4,126.9 270.0,126.9" fill="none" stroke="#0381FF" stroke-width="2.4" stroke-linejoin="round"/><text x="44.0" y="172" text-anchor="middle">0</text><text x="116.9" y="172" text-anchor="middle">100</text><text x="189.8" y="172" text-anchor="middle">200</text><text x="262.7" y="172" text-anchor="middle">300</text>
+<text x="157" y="190" text-anchor="middle">반복 (5반복 평균)</text>
+<text x="52" y="51.1" class="ga">0.79</text><text x="214" y="118.9" class="ga">0.0008</text>
+<line x1="332" x2="538" y1="34.0" y2="34.0" stroke="#3a3a3a"/><text x="326" y="38.0" text-anchor="end">100%</text><line x1="332" x2="538" y1="94.0" y2="94.0" stroke="#3a3a3a"/><text x="326" y="98.0" text-anchor="end">95%</text><line x1="332" x2="538" y1="154.0" y2="154.0" stroke="#3a3a3a"/><text x="326" y="158.0" text-anchor="end">90%</text><polyline points="332.0,58.6 354.9,147.2 377.8,38.9 400.7,58.6 423.6,34.0 446.4,58.6 469.3,34.0 492.2,34.0 515.1,34.0 538.0,34.0" fill="none" stroke="#9CCBFF" stroke-width="2.4"/><circle cx="332.0" cy="58.6" r="3.5" fill="#9CCBFF"/><circle cx="354.9" cy="147.2" r="3.5" fill="#9CCBFF"/><circle cx="377.8" cy="38.9" r="3.5" fill="#9CCBFF"/><circle cx="400.7" cy="58.6" r="3.5" fill="#9CCBFF"/><circle cx="423.6" cy="34.0" r="3.5" fill="#9CCBFF"/><circle cx="446.4" cy="58.6" r="3.5" fill="#9CCBFF"/><circle cx="469.3" cy="34.0" r="3.5" fill="#9CCBFF"/><circle cx="492.2" cy="34.0" r="3.5" fill="#9CCBFF"/><circle cx="515.1" cy="34.0" r="3.5" fill="#9CCBFF"/><circle cx="538.0" cy="34.0" r="3.5" fill="#9CCBFF"/><text x="332.0" y="172" text-anchor="middle">1</text><text x="354.9" y="172" text-anchor="middle">2</text><text x="377.8" y="172" text-anchor="middle">3</text><text x="400.7" y="172" text-anchor="middle">4</text><text x="423.6" y="172" text-anchor="middle">5</text><text x="446.4" y="172" text-anchor="middle">6</text><text x="469.3" y="172" text-anchor="middle">7</text><text x="492.2" y="172" text-anchor="middle">8</text><text x="515.1" y="172" text-anchor="middle">9</text><text x="538.0" y="172" text-anchor="middle">10</text>
+<text x="435" y="190" text-anchor="middle">에폭</text>
+<text x="363.9" y="151.2" text-anchor="start" class="ga">2에폭 90.6%</text>
+<text x="503.7" y="25.0" text-anchor="middle" class="ga">7에폭부터 100%</text></svg><div class="gcap">KoBERT 직접 재현 · 학습 974 / 검증 244 · 원본과 같은 설정</div></div>
+  <div class="r5">
+    <div class="g2 two">
+      <div class="card mid center stat pre3"><div class="k">비슷한 길이의 잡담</div><div class="num">0.0012</div><div class="d">정상으로 판정</div></div>
+      <div class="card blue center stat pre3"><div class="k">고객센터 안내 6개</div><div class="num">0.9995</div><div class="d">6개 모두 사기로 판정</div></div>
+    </div>
+    <div class="card panel rows tight2 mini2">
+      <div class="row "><span>‘안녕’ 한마디</span><span class="v">0.9961 (사기)</span></div>
+      <div class="row "><span>예비 실험 (TF-IDF)</span><span class="v">금융 상담 92.2% 사기</span></div>
+    </div>
   </div>
 </div>
-<div class="source">고객센터 문장은 실제 안내 문구를 본뜬 예시(실제 녹취 아님) · KoBERT 재현: kobert_baseline.py · ‘계좌’ 포함 통화 정상 0.3% vs 피싱 39.9% (KorCCViD v1.3)</div>
+<div class="source">검증 데이터도 같은 출처라 100%는 ‘잡담 vs 사기 녹취’ 구분일 뿐 · 고객센터 문장은 직접 쓴 예시(실제 녹취 아님) · kobert_baseline.py</div>
 </section>
 <section class="slide " data-title="참고 코드">
   <div class="hdr"><span>보이스피싱 탐지 · NLP 미니프로젝트</span><span class="c">참고 코드</span><span class="r">06</span></div>
@@ -350,7 +364,7 @@ model.add(Dense(1, activation='sigmoid'))</pre>
   <button id="nt">대본 보기/숨기기 (N)</button><button id="fs">전체화면 (F)</button>
   <span class="hint" style="opacity:.6;margin-left:8px">← → 키로 이동</span>
 </div>
-<script>var NOTES=["[약 0:20] 안녕하세요, 주제선정 발표를 시작하겠습니다. 저희 주제는 '진짜 은행 전화도 사기라고 할까?'입니다. 기존 보이스피싱 탐지 모델을 열어 보고, 비어 있는 부분을 찾아 채워 보려고 합니다.", "[약 0:25] 먼저 문제입니다. 기존 탐지 모델은 정상 통화 데이터가 일상 잡담뿐이라, 은행이나 카드사의 진짜 안내 전화를 본 적이 없습니다. 진짜 전화마다 경고가 울리면 사람들은 경고를 무시하게 되고, 결국 진짜 사기도 못 막습니다.", "[약 0:35] 훈련할 데이터셋입니다. 피싱은 금융감독원 공개 음성을 글로 옮긴 녹취록이고, 정상 잡담은 같은 저장소의 일상 대화입니다. 여기에 AI Hub의 진짜 금융 상담 통화를 정상 데이터로 추가합니다. 전체는 피싱 600개, 잡담 609개, 금융 상담 594개이고, 학습에는 약 1,280개를 씁니다. 평가용 금융 상담은 검증 폴더에서만 뽑아 학습 데이터와 겹치지 않습니다.", "[약 0:30] 세 데이터는 똑같이 전처리했습니다. 한글만 남기고, 형태소 분석으로 조사를 지운 뒤, 앞 64개 형태소로 길이를 맞췄습니다. 기존 KoBERT와 같은 길이입니다. 형식이 다르면 모델이 내용이 아니라 형식으로 맞히기 때문인데, 실제로 기존 원본은 물결표 유무만으로 98.1퍼센트가 맞았고, 길이도 잡담과 금융이 크게 달라서 그대로 두면 길이로 맞힙니다.", "[약 0:55] 그래서 기존 KoBERT 프로젝트를 원본과 같은 설정으로 직접 재현했습니다. 검증 정확도는 100퍼센트였습니다. 그런데 저희가 실제 안내 문구를 본떠 만든 고객센터 문장 6개를 넣어 보니 모두 피싱 확률 0.9995로 사기 판정이 나왔고, 비슷한 길이의 잡담은 0.0012로 정상이었습니다. '안녕' 한마디도 0.9961로 사기였습니다. 즉 학습 때 본 잡담 주제면 정상, 그 밖의 말은 전부 피싱으로 보는 겁니다. 간단한 예비 실험에서도 금융 상담의 92.2퍼센트를 사기로 판정했습니다.", "[약 0:35] 참고 코드입니다. 저장소 주소는 화면에 적은 대로입니다. Augmented 노트북은 왼쪽 코드처럼 Embedding 층이 trainable이 False라서 임베딩을 학습하지 않고 값을 고정합니다. 저희는 오른쪽처럼 word2vec CBOW로 직접 학습한 임베딩을 넣고 LSTM으로 분류하며, word2vec은 학습 데이터로만 학습해 평가 데이터가 새지 않게 합니다.", "[약 0:35] 모델의 원리입니다. word2vec CBOW는 주변 단어로 가운데 단어를 맞히면서 단어 벡터, 즉 임베딩을 학습합니다. 비슷한 문맥의 단어는 비슷한 벡터가 되어서 대출과 이체가 가까워집니다. LSTM은 단어를 앞에서부터 읽으며 앞 내용을 기억하고, 입력, 망각, 출력 게이트가 기억할 것을 정합니다. KoBERT는 임베딩이 내장된 블랙박스라서 기존 방식으로 재현만 했습니다.", "[약 0:35] 왜 LSTM인지 말씀드리겠습니다. 보이스피싱은 검찰 사칭, 명의 도용, 안전 계좌 이체처럼 정해진 순서로 진행되기 때문에 순서를 기억하는 LSTM이 맞습니다. 한 방향 LSTM은 단어를 읽을 때마다 확률을 낼 수 있어서 송금 전에 경고하는 실시간 판정으로 확장할 수 있습니다. 또 직접 조립해 설명할 수 있고 가볍습니다. CNN은 통화 전체의 순서를 못 보고, 양방향 BiLSTM은 실시간이 안 돼서 제외했습니다.", "[약 0:25] 추가할 기능은 두 가지입니다. 첫째, 정상 데이터에 진짜 금융 상담 통화를 추가합니다. 감정 분석에서 남자 데이터에 여자 데이터를 추가하는 것과 같은 구조입니다. 둘째, 고정된 임베딩 대신 직접 학습한 word2vec을 LSTM에 연결합니다. 형태소 분석, 임베딩 학습, 분류를 모두 다루는 자연어처리 과제입니다.", "[약 0:30] 한계와 일정입니다. 예비 실험의 금융 상담 오탐 1.0퍼센트는 너무 잘 나온 숫자일 수 있습니다. 피싱은 음성인식 녹취이고 금융 상담은 정리된 대화라서 문체 차이로 맞혔을 수 있고, 데이터가 작으며 앞 64형태소만 봅니다. 이 한계는 발표에서 밝히겠습니다. 발표 후 학습을 마치고 14주차에 통화 문장을 넣으면 피싱 확률이 나오는 시연을 보여드리겠습니다. 코드 주소는 화면과 같습니다. 감사합니다."];</script>
+<script>var NOTES=["[약 0:20] 안녕하세요, 주제선정 발표를 시작하겠습니다. 저희 주제는 '진짜 은행 전화도 사기라고 할까?'입니다. 기존 보이스피싱 탐지 모델을 열어 보고, 비어 있는 부분을 찾아 채워 보려고 합니다.", "[약 0:25] 먼저 문제입니다. 기존 탐지 모델은 정상 통화 데이터가 일상 잡담뿐이라, 은행이나 카드사의 진짜 안내 전화를 본 적이 없습니다. 진짜 전화마다 경고가 울리면 사람들은 경고를 무시하게 되고, 결국 진짜 사기도 못 막습니다.", "[약 0:35] 훈련할 데이터셋입니다. 피싱은 금융감독원 공개 음성을 글로 옮긴 녹취록이고, 정상 잡담은 같은 저장소의 일상 대화입니다. 여기에 AI Hub의 진짜 금융 상담 통화를 정상 데이터로 추가합니다. 전체는 피싱 600개, 잡담 609개, 금융 상담 594개이고, 학습에는 약 1,280개를 씁니다. 세 데이터는 같은 방식으로 전처리해 앞 64형태소로 맞췄고, 평가용 금융 상담은 검증 폴더에서만 뽑았습니다.", "[약 0:25] 기존 데이터를 열어 보면 '계좌'는 정상 통화의 0.3퍼센트, 사기 통화의 39.9퍼센트에 나옵니다. 평균 길이도 정상 124자, 사기 923자입니다. 참고로 609개는 정상이 609개라서 피싱 695개를 줄여 1대1로 맞춘 숫자입니다.", "[약 0:55] 그래서 기존 KoBERT를 원본과 같은 설정으로 직접 재현했습니다. 그래프처럼 학습 손실은 0.79에서 0.0008로 줄고, 검증 정확도는 7에폭부터 100퍼센트입니다. 하지만 검증 데이터도 같은 출처라서, 100퍼센트는 잡담과 사기 녹취를 구분하는 능력일 뿐입니다. 실제 안내 문구를 본떠 만든 고객센터 문장 6개는 모두 0.9995로 사기, 비슷한 길이의 잡담은 0.0012로 정상이었고, '안녕' 한마디도 0.9961로 사기였습니다. 학습 때 본 잡담이 아니면 전부 피싱으로 보는 겁니다. 예비 실험도 금융 상담의 92.2퍼센트를 사기로 판정했습니다.", "[약 0:35] 참고 코드입니다. 저장소 주소는 화면에 적은 대로입니다. Augmented 노트북은 왼쪽 코드처럼 Embedding 층이 trainable이 False라서 임베딩을 학습하지 않고 값을 고정합니다. 저희는 오른쪽처럼 word2vec CBOW로 직접 학습한 임베딩을 넣고 LSTM으로 분류하며, word2vec은 학습 데이터로만 학습해 평가 데이터가 새지 않게 합니다.", "[약 0:35] 모델의 원리입니다. word2vec CBOW는 주변 단어로 가운데 단어를 맞히면서 단어 벡터, 즉 임베딩을 학습합니다. 비슷한 문맥의 단어는 비슷한 벡터가 되어서 대출과 이체가 가까워집니다. LSTM은 단어를 앞에서부터 읽으며 앞 내용을 기억하고, 입력, 망각, 출력 게이트가 기억할 것을 정합니다. KoBERT는 임베딩이 내장된 블랙박스라서 기존 방식으로 재현만 했습니다.", "[약 0:30] 왜 LSTM인지 말씀드리겠습니다. 보이스피싱은 검찰 사칭, 명의 도용, 안전 계좌 이체처럼 정해진 순서로 진행되기 때문에 순서를 기억하는 LSTM이 맞습니다. 한 방향 LSTM은 단어를 읽을 때마다 확률을 낼 수 있어 송금 전에 경고하는 실시간 판정으로 확장할 수 있고, 직접 조립해 설명할 수 있으며 가볍습니다. CNN은 통화 전체의 순서를 못 보고, 양방향 BiLSTM은 실시간이 안 돼서 제외했습니다.", "[약 0:25] 추가할 기능은 두 가지입니다. 첫째, 정상 데이터에 진짜 금융 상담 통화를 추가합니다. 감정 분석에서 남자 데이터에 여자 데이터를 추가하는 것과 같은 구조입니다. 둘째, 고정된 임베딩 대신 직접 학습한 word2vec을 LSTM에 연결합니다. 형태소 분석, 임베딩 학습, 분류를 모두 다루는 자연어처리 과제입니다.", "[약 0:30] 한계와 일정입니다. 예비 실험의 금융 상담 오탐 1.0퍼센트는 너무 잘 나온 숫자일 수 있습니다. 피싱은 음성인식 녹취이고 금융 상담은 정리된 대화라서 문체 차이로 맞혔을 수 있고, 데이터가 작으며 앞 64형태소만 봅니다. 이 한계는 발표에서 밝히겠습니다. 발표 후 학습을 마치고 14주차에 통화 문장을 넣으면 피싱 확률이 나오는 시연을 보여드리겠습니다. 코드 주소는 화면과 같습니다. 감사합니다."];</script>
 <script>
 (function(){
   var slides=[].slice.call(document.querySelectorAll(".slide")), stage=document.getElementById("stage");
