@@ -1,0 +1,17 @@
+# 원본·전처리 데이터는 금감원·국립국어원·AI Hub 데이터라 재배포 금지
+data/
+*.csv
+
+# 학습된 모델 (용량이 크고 다시 만들 수 있음)
+models/
+*.pt
+*.model
+*.npy
+
+__pycache__/
+*.out
+
+# 기존 프로젝트 KoBERT 실행용 (기존 모델 그대로라 저장소에 올리지 않음)
+kobert_baseline.py
+plot_train_log.py
+results/kobert_*

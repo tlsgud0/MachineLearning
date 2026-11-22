@@ -1,0 +1,6 @@
+pandas
+numpy
+scikit-learn
+torch
+gensim>=4.4
+kiwipiepy
